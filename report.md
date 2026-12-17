@@ -219,7 +219,7 @@ GitHub 上的同类项目：[driscoll42/ebayMarketAnalyzer](https://github.com/d
 | t5 页面检查（线上）：axe 违规 0；八个宽度无横向溢出；脚本错误 0；对外请求 0 | 通过 | trials/t5_live_result.json |
 | t6 设计检查（线上） | 9/9 通过（对比度最低 4.59；外链 97/97） | trials/t6_live_result.json |
 | t6 设计检查（本地）：文字对比度 1,842 处最低 4.59；过渡只动 8 个非重排属性、最长 600ms；无 CSS 关键帧动画；减少动态效果下时长为 0；390px 下 79 个触控目标均 ≥ 44px；外链 97 条全部可达 | 9/9 通过 | trials/t6_result.json |
-| curl HEAD 全部文件 | 部署后复跑 | trials/head_check.txt |
+| curl HEAD 全部文件 | 46/46 返回 200 | trials/head_check.txt |
 
 ## 11 设计参照（第 6 轮改版）
 
