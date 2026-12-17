@@ -1,0 +1,182 @@
+{
+  "at": "2026-12-17T08:28:38.253Z",
+  "base": "https://wulinjun007.github.io/chat-17-xianyu-niche-validator/",
+  "passed": 34,
+  "total": 34,
+  "results": [
+    {
+      "name": "20 个细分、编号不重复、全部带来源标注",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "每个细分可打开链接数都是 0（对话未保存完整网址）",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "证据阶梯 7 级且顺序为 挂牌价→…→真实成交金额",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "S20 没给价格，证据级别为 0",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "S02 有「卖掉了」标识，级别到 L5 状态标识",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "拦截手机号",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "拦截微信号",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "拦截 QQ 号",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "普通描述不误拦（含价格 1299 与 15.6 寸）",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "只收 goofish.com 链接",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "validate 拒绝非法状态和非数字价格",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "虚构示例 25 条全部通过校验",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "S01 示例：中位数 980、卖掉了 3、已下架 2 不计成交",
+      "pass": true,
+      "info": [
+        980,
+        3,
+        2
+      ]
+    },
+    {
+      "name": "S06 示例三项过线但没留链接，只判「值得深挖」",
+      "pass": true,
+      "info": "值得深挖"
+    },
+    {
+      "name": "S06 示例补上链接后判「证据较充分」",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "S09 示例判为「弱信号」",
+      "pass": true,
+      "info": "弱信号"
+    },
+    {
+      "name": "阈值可调：最少样本 30 时全部变「待抽样」",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "缺链接会写进理由",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "CSV 导出再导入往返一致（含逗号和引号）",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "成色暗语识别（买包烟成色）",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "看板渲染 20 个细分",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "品类筛选「显示器」剩 5 个",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "点「抽样这个」带入细分",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "表单拦下疑似微信号",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "标题暗语提示出现",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "合格样本保存 1 条并出现汇总",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "载入虚构示例后 26 条、3 个汇总",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "S09 汇总盖「弱信号」章",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "改阈值后汇总即时变「待抽样」",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "刷新后样本仍在（localStorage）",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "导出 CSV 含表头和 26 行",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "导出 JSON 含阈值和 3 个汇总",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "删除一条后 25 条",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "页面脚本无错误",
+      "pass": true,
+      "info": []
+    }
+  ]
+}
