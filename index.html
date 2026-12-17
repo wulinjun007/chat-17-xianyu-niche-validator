@@ -1,771 +1,654 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>闲鱼细分市场验证台 · 证据阶梯与手动抽样</title>
-<meta name="description" content="把 Grok 对话里的 20 个闲鱼细分市场按证据级别排开，再用手动抽样把挂牌价、想要人数、卖掉了标识、评价分开记录，算出建议结论。">
+<meta name="description" content="把 Grok 对话里的 20 个闲鱼细分市场按 7 级证据阶梯排开，再用手动抽样把挂牌价、想要人数、卖掉了标识、评价分开记录，算出「要不要继续抽样」的建议。">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#000000">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.replace('no-js','js');</script>
 </head>
 <body>
 <a class="skip" href="#tool">跳到验证台</a>
-<header class="top">
-  <div class="waybill">
-    <div>
-      <div class="bill-no">面单号 CHAT-17 · 寄件：用户 Grok 对话 · 收件：你自己的判断</div>
-      <h1>闲鱼细分市场验证台<span class="en">XIANYU NICHE VALIDATOR · EVIDENCE LADDER</span></h1>
-      <p class="lead">对话列出了 20 个看起来有机会的细分，但它没能进入闲鱼，也没留下可打开的商品链接。这个站把这些线索当「待验货的包裹」：先看每个停在哪级证据，再自己抽样补证据。</p>
-      <nav class="toc" aria-label="目录"><a href="#tool">验证台</a><a href="#s01">01 方案</a><a href="#s02">02 AI 思维</a><a href="#s03">03 仓库</a><a href="#s04">04 第一性</a><a href="#s06">06 放大</a><a href="#s07">07 风险</a><a href="#s08">08 模型</a><a href="#s09">09 去 AI 味</a><a href="#verify">10 验证</a></nav>
+<a class="skip" href="#main">跳到正文</a>
+
+<nav class="nav" aria-label="页面导航">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top">闲鱼细分市场验证台</a>
+    <ul class="nav-links">
+      <li><a href="#ladder">证据阶梯</a></li>
+      <li><a href="#tool">验证台</a></li>
+      <li><a href="#plan">方案</a></li>
+      <li><a href="#repos">仓库</a></li>
+      <li><a href="#global">全球参照</a></li>
+      <li><a href="#design">设计参照</a></li>
+      <li><a href="#method">方法</a></li>
+      <li><a href="#verify">验证</a></li>
+    </ul>
+    <a class="btn btn-primary btn-s nav-cta" href="#tool">打开验证台</a>
+    <details class="nav-menu">
+      <summary>目录</summary>
+      <div class="nav-menu-pop">
+        <a href="#ladder">证据阶梯</a><a href="#tool">验证台</a><a href="#plan">方案</a><a href="#repos">GitHub 仓库调研</a><a href="#global">全球参照</a><a href="#design">设计参照</a><a href="#method">方法全文</a><a href="#verify">验证</a><a href="report.md">完整报告（Markdown）</a>
+      </div>
+    </details>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="hero" id="top" aria-labelledby="hero-h">
+  <div class="wrap">
+    <p class="overline">证据阶梯 · 手动抽样 · 对话 17</p>
+    <h1 id="hero-h" tabindex="-1">闲鱼细分市场验证台</h1>
+    <p class="hero-lead">一次对话给出了 20 个细分市场，却没留下一条能打开的链接。<br>先看每个停在证据阶梯的哪一级，再用自己的抽样把证据补上。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#tool">打开验证台</a>
+      <a class="btn btn-ghost" href="#ladder">先看证据阶梯</a>
     </div>
-    <div class="side" aria-hidden="true"><span class="stamp-red">未核验</span><div class="barcode"></div><span class="bill-no">20 件 · 0 条可打开链接</span></div>
+
+    <div class="bento hero-bento">
+      <div class="bento-tile tile-a reveal">
+        <p class="tile-kicker">对话给出的线索</p>
+        <p class="tile-num"><span class="num" data-count="20">20</span></p>
+        <p class="tile-label">个细分市场</p>
+        <div class="cat-stack" id="hero-stack" role="img" aria-label="20 个细分的品类分布"></div>
+        <ul class="cat-legend" id="hero-cats" aria-hidden="true"></ul>
+        <div class="mini-stats">
+          <p class="mini"><span class="mini-n num" data-lv-count="2">9</span><span class="mini-l">停在 L2 想要人数</span></p>
+          <p class="mini"><span class="mini-n num" data-lv-count="5">3</span><span class="mini-l">到达 L5 状态标识</span></p>
+          <p class="mini"><span class="mini-n num is-zero-light" data-lv-sum="6,7">0</span><span class="mini-l">到达 L6 或 L7</span></p>
+        </div>
+        <p class="tile-foot">7 个指定品类都有覆盖，另有 1 个超出首批品类</p>
+      </div>
+      <div class="bento-tile tile-b reveal">
+        <p class="tile-kicker">可回查的证据</p>
+        <p class="tile-num num is-zero">0</p>
+        <p class="tile-label">条可打开的链接</p>
+        <p class="tile-foot">对话里只留下「goofish.com/item」这个域名，没有一条完整网址</p>
+      </div>
+      <div class="bento-tile tile-c reveal">
+        <p class="tile-kicker">最高证据级别</p>
+        <p class="tile-num num">L<span data-count="5">5</span></p>
+        <p class="tile-label">状态标识</p>
+        <p class="tile-foot">只有 S02、S04、S08 提到「卖掉了」或已售</p>
+      </div>
+      <div class="bento-tile tile-d reveal">
+        <p class="tile-kicker">没有到达的两级</p>
+        <p class="tile-big">没有一个细分<br>到达成交证据。</p>
+        <div class="meter meter-lg" aria-hidden="true"><i class="on b1"></i><i class="on b1"></i><i class="on b2"></i><i class="on b2"></i><i class="on b2"></i><i></i><i></i></div>
+        <p class="tile-foot">L6 公开评价文字、L7 真实成交金额，20 个细分全部为 0</p>
+      </div>
+    </div>
+
+    <div class="notice notice-hero reveal">
+      <b>先说清楚。</b>下面的价格区间和想要人数全部「来源：用户 Grok 对话，未独立核验」。对话里 Grok 自己说明：闲鱼网页版登录后弹出「非法访问」拦截，它改用搜索引擎已收录的页面整理结果。本站没有访问闲鱼，也没有补充任何价格或销量。挂牌价和想要人数都不是成交。
+    </div>
   </div>
 </header>
-<main>
-<section class="honest" aria-labelledby="honest-h">
-  <h2 id="honest-h">先说清楚</h2>
-  <p>对话里 Grok 自己说明：闲鱼网页版登录后弹出「非法访问」拦截，它改用搜索引擎已收录的闲鱼页面整理结果。所以下面的价格区间、想要人数都 <b>来源：用户 Grok 对话，未独立核验</b>；本站没有访问闲鱼，也没有补充任何价格或销量。挂牌价和想要人数都不是成交。</p>
+
+<section class="tile tile-white" id="ladder" aria-labelledby="ladder-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="overline">证据阶梯</p>
+      <h2 id="ladder-h" tabindex="-1">七级信号，从弱到强，<br class="br-d">不能互相替代。</h2>
+      <p class="lead">挂牌价是卖家的期望，想要是兴趣，都不是成交。公开页面上离「真的有人付钱」最近的两个信号是评价文字和成交金额，而对话里一个都没有。点任意一级，看板只显示停在这一级的细分。</p>
+    </div>
+
+    <div class="bands reveal" aria-hidden="true">
+      <div class="band band-1" style="--span:2">挂牌与兴趣<small>L1–L2</small></div>
+      <div class="band band-2" style="--span:3">标记与宣称<small>L3–L5</small></div>
+      <div class="band band-3" style="--span:2">交易事实<small>L6–L7</small></div>
+    </div>
+    <ol class="stairs reveal" id="stairs" aria-label="证据阶梯：每个细分的证据最高停在哪一级"></ol>
+    <noscript><p class="tiny">阶梯图需要 JavaScript。文字版见 <a href="report.md">report.md</a>。</p></noscript>
+    <p class="stairs-note reveal">格子里的数字是「证据最高停在这一级」的细分数。另有 <b>S20</b>（摆摊音响 + 折叠桌组合）连挂牌价都没有，停在 L0。</p>
+
+    <div class="triptych reveal">
+      <div class="tri"><p class="tri-n num" data-lv-count="2">9</p><p class="tri-t">停在 L2「想要人数」</p><p class="tri-d">只知道有人点了想要，没有成交标识。这是 20 个细分里最大的一群。</p></div>
+      <div class="tri"><p class="tri-n num" data-lv-count="5">3</p><p class="tri-t">到达 L5「状态标识」</p><p class="tri-d">S02、S04、S08 有「卖掉了」或已售。但「卖掉了」也可能是卖家自己标的。</p></div>
+      <div class="tri"><p class="tri-n num">0</p><p class="tri-t">到达 L6 或 L7</p><p class="tri-d">没有评价文字，没有成交金额。这就是要自己抽样补的那一段。</p></div>
+    </div>
+  </div>
 </section>
-<section id="tool" class="tool" aria-labelledby="tool-h">
-  <div class="tape" aria-hidden="true"></div>
-  <h2 id="tool-h">验证台：把「看起来有人要」变成「有证据卖得动」</h2>
-  <p class="hint">左边是对话给出的 20 个细分，标了它们各自停在哪一级证据。右边自己抽样录入：只记你在自己账号里看到的公开信息，工具按细分算价格中位数、「卖掉了」占比和证据完整度，给出建议结论。数据只存在你这台浏览器里。</p>
 
-  <div class="ladder" aria-label="证据阶梯说明">
-    <h3>证据阶梯（从弱到强，不能互相替代）</h3>
-    <ol id="ladder"></ol>
-  </div>
+<section class="tile tile-parchment" id="tool" aria-labelledby="tool-h">
+  <div class="wrap wrap-wide">
+    <div class="sec-head reveal">
+      <p class="overline">验证台</p>
+      <h2 id="tool-h" tabindex="-1">把「看起来有人要」，<br class="br-d">变成「有证据卖得动」。</h2>
+      <p class="lead">看板里是对话给出的 20 个细分。你自己抽样、自己录入，工具按细分算出挂牌价中位数、「卖掉了」占比和证据完整度，再给出「要不要继续抽样」的建议。数据只存在这台浏览器里。</p>
+    </div>
 
-  <div class="board-head">
-    <h3>A. 对话里的 20 个细分</h3>
-    <label>品类 <select id="f-cat"><option value="">全部</option></select></label>
-    <label>排序 <select id="f-sort"><option value="id">按编号</option><option value="lv">按证据级别</option><option value="n">按我的样本数</option></select></label>
-  </div>
-  <p class="src-note">以下 20 条全部 <b>来源：用户 Grok 对话，未独立核验</b>。对话里的证据链接只显示成「goofish.com/item」，完整网址没有保存，所以「可打开链接」一栏全是 0。</p>
-  <div id="board" class="board"></div>
+    <ol class="flow reveal" aria-label="验证台的四个部分">
+      <li><span class="flow-k">A</span><b>看板</b><span>20 个细分各停在第几级</span></li>
+      <li><span class="flow-k">B</span><b>录入</b><span>自己看、自己记，12 个字段分开</span></li>
+      <li><span class="flow-k">C</span><b>汇总</b><span>按细分算中位数和占比</span></li>
+      <li><span class="flow-k">D</span><b>清单</b><span>导入、导出 CSV / JSON</span></li>
+    </ol>
 
-  <div class="work">
-    <form id="form" class="label-card" novalidate aria-labelledby="form-h">
-      <h3 id="form-h">B. 录入一条样本</h3>
-      <div class="grid2">
-        <label>细分 <select name="segment" id="i-seg" required></select></label>
-        <label>型号 / 标题 <input name="model" id="i-model" maxlength="60" placeholder="例：便携屏 15.6 寸 4K"></label>
-        <label>成色 <select name="condition"><option>全新</option><option>99新</option><option selected>95新</option><option>9新</option><option>8新</option><option>7新及以下</option></select></label>
-        <label>挂牌价（元） <input name="list_price" inputmode="decimal" required></label>
-        <label>想要人数 <input name="wants" inputmode="numeric"></label>
-        <label>状态 <select name="status"><option>在售</option><option>卖掉了</option><option>已下架</option></select></label>
-        <label>发布天数 <input name="days_listed" inputmode="numeric"></label>
-        <label>地区（只填省） <input name="region" maxlength="8"></label>
-        <label>交付方式 <select name="delivery"><option>快递</option><option>自提</option><option>都可以</option></select></label>
-        <label>公开评价数 <input name="reviews" inputmode="numeric"></label>
-        <label>卖家有多件同类在售 <select name="multi_listing"><option>否</option><option>是</option></select></label>
-        <label class="wide">商品链接（只收 goofish.com） <input name="link" type="url" placeholder="https://www.goofish.com/item?id=…"></label>
+    <div class="card reveal" id="board-sec">
+      <div class="card-head">
+        <h3>A. 对话里的 20 个细分</h3>
+        <p class="card-sub">价格条是同一个对数刻度（¥10 – ¥10,000），一眼能比出谁便宜、谁跨度大。</p>
       </div>
-      <p id="slang-warn" class="slang" role="status"></p>
-      <p id="form-err" class="err" role="alert"></p>
-      <div class="btns"><button type="submit" class="b-main">贴上面单（保存）</button><button type="reset">清空表单</button></div>
-      <p class="tiny">不录卖家昵称、手机号、微信号、QQ 号和详细地址；表单会拦下疑似联系方式。不联系卖家、不下单、不批量抓取。</p>
-    </form>
+      <div class="board-tools">
+        <div class="chips" id="cat-chips" role="group" aria-label="按品类筛选"></div>
+        <label class="select-wrap">排序<select id="f-sort"><option value="id">按编号</option><option value="lv">按证据级别</option><option value="n">按我的样本数</option><option value="lo">按最低挂牌价</option></select></label>
+      </div>
+      <p class="src-note">以下 20 条全部 <b>来源：用户 Grok 对话，未独立核验</b>。对话里的证据链接只显示成「goofish.com/item」，完整网址没有保存。</p>
+      <p id="lv-filter" class="src-note" hidden></p>
+      <div class="board" id="board"></div>
+      <noscript><p class="tiny">看板需要 JavaScript。20 个细分的文字版见 <a href="report.md">report.md</a>，原始数据在 <a href="data/segments.js">data/segments.js</a>。</p></noscript>
+    </div>
 
-    <div class="label-card" aria-labelledby="sum-h">
-      <h3 id="sum-h">C. 按细分汇总</h3>
-      <details class="th"><summary>调整判定阈值（建议值）</summary>
-        <div class="grid2">
-          <label>最少样本数 <input id="th-minN" type="number" min="1" value="8"></label>
-          <label>「卖掉了」占比·强 <input id="th-soldStrong" type="number" step="0.05" value="0.25"></label>
-          <label>「卖掉了」占比·弱 <input id="th-soldWeak" type="number" step="0.05" value="0.1"></label>
-          <label>想要中位数·弱 <input id="th-wantsWeak" type="number" value="100"></label>
-          <label>评价数中位数·强 <input id="th-reviewsStrong" type="number" value="3"></label>
-          <label>多件在售占比·强 <input id="th-multiStrong" type="number" step="0.05" value="0.3"></label>
-          <label>留链接占比·强 <input id="th-linkMin" type="number" step="0.05" value="0.8"></label>
+    <div class="work">
+      <form id="form" class="card reveal" novalidate aria-labelledby="form-h">
+        <div class="card-head"><h3 id="form-h">B. 录入一条样本</h3><p class="card-sub">只记你在自己账号里看到的公开信息。</p></div>
+        <fieldset class="fs">
+          <legend>商品</legend>
+          <div class="rows">
+            <label class="row"><span>细分</span><select name="segment" id="i-seg" required></select></label>
+            <label class="row"><span>型号 / 标题</span><input name="model" id="i-model" maxlength="60" placeholder="例：便携屏 15.6 寸 4K" autocomplete="off"></label>
+            <label class="row"><span>成色</span><select name="condition"><option>全新</option><option>99新</option><option selected>95新</option><option>9新</option><option>8新</option><option>7新及以下</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset class="fs">
+          <legend>价格与信号</legend>
+          <div class="rows">
+            <label class="row"><span>挂牌价（元）<i class="req-dot" title="必填" aria-hidden="true"></i></span><input name="list_price" inputmode="decimal" required placeholder="必填"></label>
+            <label class="row"><span>想要人数</span><input name="wants" inputmode="numeric"></label>
+            <label class="row"><span>状态</span><select name="status"><option>在售</option><option>卖掉了</option><option>已下架</option></select></label>
+            <label class="row"><span>公开评价数</span><input name="reviews" inputmode="numeric"></label>
+            <label class="row"><span>卖家多件同类在售</span><select name="multi_listing"><option>否</option><option>是</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset class="fs">
+          <legend>上下文与链接</legend>
+          <div class="rows">
+            <label class="row"><span>发布天数</span><input name="days_listed" inputmode="numeric"></label>
+            <label class="row"><span>地区（只填省）</span><input name="region" maxlength="8"></label>
+            <label class="row"><span>交付方式</span><select name="delivery"><option>快递</option><option>自提</option><option>都可以</option></select></label>
+            <label class="row row-wide"><span>商品链接（goofish.com）</span><input name="link" type="url" placeholder="https://www.goofish.com/item?id=…" autocomplete="off"></label>
+          </div>
+        </fieldset>
+        <p id="slang-warn" class="alert alert-warn" role="status"></p>
+        <p id="form-err" class="alert alert-err" role="alert"></p>
+        <p id="form-ok" class="alert alert-ok" role="status"></p>
+        <div class="btns">
+          <button type="submit" class="btn btn-primary b-main">保存这条样本</button>
+          <button type="reset" class="btn btn-plain">清空表单</button>
         </div>
-      </details>
-      <div id="summary" class="summary"><p class="empty">还没有样本。可以先点下面「载入虚构示例」看效果。</p></div>
+        <p class="tiny">不录卖家昵称、手机号、微信号、QQ 号和详细地址；表单会拦下疑似联系方式。不联系卖家、不下单、不批量抓取。</p>
+      </form>
+
+      <div class="card reveal" aria-labelledby="sum-h">
+        <div class="card-head"><h3 id="sum-h">C. 按细分汇总</h3><p class="card-sub">四个圆环是四道门槛，全过才到「证据较充分」。</p></div>
+        <details class="th"><summary>调整判定阈值（建议值）</summary>
+          <div class="grid2">
+            <label>最少样本数 <input id="th-minN" type="number" min="1" value="8"></label>
+            <label>「卖掉了」占比 · 强 <input id="th-soldStrong" type="number" step="0.05" value="0.25"></label>
+            <label>「卖掉了」占比 · 弱 <input id="th-soldWeak" type="number" step="0.05" value="0.1"></label>
+            <label>想要中位数 · 弱 <input id="th-wantsWeak" type="number" value="100"></label>
+            <label>评价数中位数 · 强 <input id="th-reviewsStrong" type="number" value="3"></label>
+            <label>多件在售占比 · 强 <input id="th-multiStrong" type="number" step="0.05" value="0.3"></label>
+            <label>留链接占比 · 强 <input id="th-linkMin" type="number" step="0.05" value="0.8"></label>
+          </div>
+        </details>
+        <div id="summary" class="summary">
+          <p class="empty">还没有样本。点下面的「载入虚构示例（25 条）」可以先看效果。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" aria-labelledby="ledger-h">
+      <div class="card-head"><h3 id="ledger-h">D. 样本清单 <span id="cnt" class="cnt num"></span></h3>
+        <div class="btns">
+          <button type="button" class="btn btn-plain" id="b-demo">载入虚构示例（25 条）</button>
+          <button type="button" class="btn btn-plain" id="b-csv">导出 CSV</button>
+          <button type="button" class="btn btn-plain" id="b-json">导出 JSON</button>
+          <label class="btn btn-plain file">导入 CSV<input type="file" id="b-import" accept=".csv,text/csv"></label>
+          <button type="button" class="btn btn-danger" id="b-clear">清空全部样本</button>
+        </div>
+      </div>
+      <p id="io-msg" class="tiny io-msg" role="status"></p>
+      <div class="scroll" tabindex="0" role="region" aria-label="表格，内容较宽时可以横向滚动"><table id="ledger"><thead><tr><th scope="col">细分</th><th scope="col">型号</th><th scope="col">成色</th><th scope="col">挂牌价</th><th scope="col">想要</th><th scope="col">状态</th><th scope="col">评价</th><th scope="col">链接</th><th scope="col"><span class="sr">操作</span></th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="tile tile-white" id="plan">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="overline">01 方案</p>
+      <h2 id="s01" tabindex="-1">不是要一份清单，<br class="br-d">是要一个判断。</h2>
+      <p class="lead">先问四个问题，再把需求重写成五条，最后给出 7 天验证路径。阈值都是建议值，可以调，两周后回校。</p>
+    </div>
+
+    <ol class="qa reveal">
+      <li><span class="qa-k">问 1</span><h3>用户真正要的是什么？</h3><p>不是一份 20 行的清单，而是「哪个细分我投入小、能卖得动」的判断。判断要靠证据，而对话交出来的是 0 条可打开的链接。所以最有用的东西是一套能自己补证据、并且不会把「想要」误当「成交」的流程。</p></li>
+      <li><span class="qa-k">问 2</span><h3>对话里的证据到了哪一级？</h3><p>把信号从弱到强排成 7 级：挂牌价 → 想要人数 → 卖家信用 → 卖家宣称销量 → 状态标识（卖掉了 / 已下架）→ 公开评价文字 → 真实成交金额。20 个细分里最高只到第 5 级（S02、S04、S08 提到了「卖掉了」或已售），没有一个到「评价文字」或「成交金额」。S20 连价格都没有。</p></li>
+      <li><span class="qa-k">问 3</span><h3>合规边界在哪？</h3><p>用户自己划了线：不联系、不下单、不发布、不收集联系方式。再加两条：不绕过平台的反爬拦截（Grok 碰到的「非法访问」就是边界），不批量抓取。所以工具只做「你自己看、你自己记」，并且在录入时拦下疑似手机号、微信号、QQ 号。</p></li>
+      <li><span class="qa-k">问 4</span><h3>怎么知道一个细分值得做？</h3><p>同一细分抽样 ≥ 8 条（建议值），看「卖掉了」占比、评价数、卖家是否多件同类持续在售、价格是否集中。想要人数高只能说明有人感兴趣，也可能说明竞争者多。</p></li>
+    </ol>
+
+    <h3 class="sub-h reveal">重写后的需求</h3>
+    <ol class="req reveal">
+      <li><span class="req-k">①</span><b>用户和触发点</b><span>想在闲鱼做个人副业、手里没有本钱压库存的人。触发点是「看到某类东西好像很多人想要，想知道是不是真的能卖」。（推断）</span></li>
+      <li><span class="req-k">②</span><b>MVP</b><span>本站验证台：看板标出每个细分停在证据阶梯第几级；录入 12 个字段，挂牌价、想要人数、状态、评价数分开记；按细分汇总并给出建议结论；导入导出 CSV / JSON。数据只存本机浏览器。</span></li>
+      <li><span class="req-k">③</span><b>定价阶梯（建议值）</b><span>工具免费；¥19「抽样模板 + 7 类品类检查清单」；¥99 一个细分的抽样复核。都是建议值，未验证。</span></li>
+      <li><span class="req-k">④</span><b>7 天验证</b><span>从 3 个细分开始，每个记满 8 条带链接的样本，第 5 天看汇总再决定是否继续。路径见下方时间线。</span></li>
+      <li><span class="req-k">⑤</span><b>标题、结构、风险</b><span>首屏先说清「对话没能进入闲鱼」，再是看板和录入。最大风险是「卖掉了」标识可能是卖家自己标的，所以结论只决定「要不要继续抽样」，不决定「能赚多少」。</span></li>
+    </ol>
+
+    <h3 class="sub-h reveal">7 天验证路径</h3>
+    <ol class="week reveal" aria-label="7 天验证路径">
+      <li class="day"><span class="day-k">D1</span><b>挑 3 个细分</b><span>建议从对话列为高优先、但证据只到 L2–L3 的开始，比如 S01 便携屏、S06 耳机补配、S07 固态硬盘</span></li>
+      <li class="day"><span class="day-k">D2–D4</span><b>每天记 ≥ 8 条</b><span>在自己账号里手动看，每个细分每天至少 8 条，链接一定留下</span></li>
+      <li class="day"><span class="day-k">D5</span><b>看汇总</b><span>淘汰「弱信号」的细分</span></li>
+      <li class="day"><span class="day-k">D6</span><b>再补 8 条</b><span>对「值得深挖」的细分，重点记评价数和卖家多件在售</span></li>
+      <li class="day"><span class="day-k">D7</span><b>决定是否试卖</b><span>小批量试卖，结论回流后再校准阈值</span></li>
+    </ol>
+    <ul class="gates-key reveal" aria-label="判定为证据较充分的四个阈值">
+      <li><span class="gate-dot g-ok"></span>「卖掉了」占比 ≥ 25%</li>
+      <li><span class="gate-dot g-ok"></span>评价数中位数 ≥ 3</li>
+      <li><span class="gate-dot g-ok"></span>多件在售卖家 ≥ 30%</li>
+      <li><span class="gate-dot g-ok"></span>留了链接的样本 ≥ 80%</li>
+    </ul>
+    <details class="more reveal"><summary>展开 ④ 的完整原文</summary><div class="more-body"><p>D1 从看板挑 3 个细分（建议从对话列为高优先、但证据只到 L2–L3 的开始，比如 S01 便携屏、S06 耳机补配、S07 固态硬盘）；D2–D4 每天在自己账号里手动看，每个细分记 ≥ 8 条；D5 看汇总，淘汰「弱信号」；D6 对「值得深挖」的细分再补 8 条，重点记评价数和卖家多件在售；D7 决定是否小批量试卖。阈值（建议值）：「卖掉了」占比 ≥ 25%、评价数中位数 ≥ 3、多件在售卖家 ≥ 30%、留了链接的样本 ≥ 80% 才算证据较充分。</p></div></details>
+  </div>
+</section>
+
+<section class="tile tile-dark" id="repos" aria-labelledby="repos-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="overline">03 GitHub 仓库调研</p>
+      <h2 id="repos-h" tabindex="-1">能借的是机制，<br class="br-d">不是爬虫。</h2>
+      <p class="lead">星标、许可证、最近推送都来自 GitHub 接口，快照日期 <span id="repos-at">2026-12-17</span>。评分是编者判断（适配 40 / 协同 30 / 追踪恢复 20 / 维护许可 10）。「实测通过」表示本站真的运行过；其余只读了源码、文档或简介。</p>
+    </div>
+
+    <h3 class="sub-h sub-h-dark reveal">可借机制的 18 个仓库</h3>
+    <div class="legend reveal" aria-label="状态图例">
+      <span class="pill st-ok">实测通过</span><span class="pill st-mid">实测受限</span><span class="pill st-see">源码或文档可见</span>
+    </div>
+    <ol class="repo-list" id="mech-list"></ol>
+    <noscript><p class="tiny">仓库列表需要 JavaScript，文字版见 <a href="report.md">report.md</a>。</p></noscript>
+
+    <h3 class="sub-h sub-h-dark reveal">Top 3 实测</h3>
+    <div class="triptych triptych-dark reveal">
+      <div class="tri"><span class="pill st-ok">实测通过</span><h4>simonw/datasette + sqlite-utils</h4><p>把 25 条虚构样本导入 SQLite，用 Datasette 的 JSON 接口按细分聚合：S01 共 9 条、平均挂牌价 1,012 元、卖掉了 3 条；S06 共 8 条、平均 26 元、卖掉了 3 条；S09 共 8 条、平均 270 元、卖掉了 0 条。数据是虚构的，只证明「导出的 CSV 可以直接进数据库查询」。版本 datasette 0.65.7。</p><p class="mono tiny">sh trials/t3_datasette.sh</p></div>
+      <div class="tri"><span class="pill st-ok">实测通过</span><h4>Domainsun/awesome-chinese-secondhand-slang</h4><p>读 data/slang-dictionary.json：149 条、5,082 个变体、27 个类别，和本方向品类相关的 20 条。README 里自报的数字前后不一致（4,476+ / 4,569+ / 徽章 5,082,569+），以实测为准。该仓库也收录「规避平台审核」类条目，本站只取成色类 7 条做验货提示。</p><p class="mono tiny">python3 trials/t3_slang.py</p></div>
+      <div class="tri"><span class="pill st-mid">实测受限</span><h4>Usagi-org/ai-goofish-monitor</h4><p>它要用闲鱼登录态（cookie）和 AI 接口密钥，用 Playwright 定时自动访问闲鱼。按规范本站不读取或使用任何 cookie / 密钥，也不自动访问闲鱼，所以没运行。若你自己决定试用，请先确认符合闲鱼用户协议。官方方式：<span class="mono">cp .env.example .env</span>（自己填写，勿外传）后 <span class="mono">docker compose up -d</span>。</p></div>
+    </div>
+    <p class="tiny tiny-dark reveal">附加：<b>frictionless-py 实测通过。</b><span class="mono">frictionless validate demo-samples.csv</span> 通过，12 个字段、25 行、0 个错误。第一次运行报「path is not safe」（frictionless 默认拒绝上级目录路径），改为先复制到当前目录再校验。版本 5.21.0。</p>
+
+    <h3 class="sub-h sub-h-dark reveal">最值得移植的机制</h3>
+    <div class="triptych triptych-dark reveal">
+      <div class="tri"><p class="tri-t">ArchiveBox · 证据快照</p><p>每条样本不只存链接，还存抓取时间和页面快照，链接失效后还能回看当时看到的价格和状态。对话的问题正是证据链接丢了。下一步可以在录入时让用户手动保存页面截图或 PDF（不自动抓取），样本表里加「快照文件名 + 记录时间」两列。</p></div>
+      <div class="tri"><p class="tri-t">frictionless · 表结构校验</p><p>样本表有固定字段和类型，导入前先校验。本站已做了简单版；t3 里用 frictionless 校验了示例表 12 个字段、25 行、0 错误。</p></div>
+      <div class="tri"><p class="tri-t">反面例子 · 自动化</p><p>XianyuAutoAgent 是自动回复买家的客服机器人，和「不联系卖家、不自动化」相冲突，只列出来说明不该走的方向；ai-goofish-monitor 和 goofish-cli 需要登录态自动访问闲鱼，涉及平台规则，本站不运行。</p></div>
+    </div>
+
+    <h3 class="sub-h sub-h-dark reveal" id="xy-h">闲鱼生态里的 14 个仓库</h3>
+    <p class="lead lead-s reveal">按星标排列。这一组只读了元数据和仓库自己的简介，<b>全部未运行</b>。右边标的是它们和本站边界（不自动抓取、不联系、不发布）的关系。</p>
+    <ol class="repo-list repo-list-xy" id="xy-list" aria-labelledby="xy-h"></ol>
+
+    <div class="notice notice-dark reveal">
+      <b>看到规律了吗。</b>闲鱼生态里星标最高的几个项目，几乎都是在「自动访问」或「自动联系」。它们要的不是登录态就是接口密钥，每一个都踩在本站划的边界之外。所以本站只从词表和数据工具里借东西。
     </div>
   </div>
 
-  <div class="label-card">
-    <h3>D. 样本清单 <span id="cnt" class="mono"></span></h3>
-    <div class="btns"><button type="button" id="b-demo">载入虚构示例（25 条）</button><button type="button" id="b-csv">导出 CSV</button><button type="button" id="b-json">导出 JSON</button><label class="file">导入 CSV <input type="file" id="b-import" accept=".csv,text/csv"></label><button type="button" id="b-clear" class="b-danger">清空全部样本</button></div>
-    <p id="io-msg" class="tiny" role="status"></p>
-    <div class="scroll"><table id="ledger"><thead><tr><th>细分</th><th>型号</th><th>成色</th><th>挂牌价</th><th>想要</th><th>状态</th><th>评价</th><th>链接</th><th><span class="sr">操作</span></th></tr></thead><tbody></tbody></table></div>
+  <div class="wrap wrap-global" id="global" role="region" aria-labelledby="global-h">
+    <div class="sec-head reveal">
+      <p class="overline">全球参照</p>
+      <h2 id="global-h" tabindex="-1">别的平台，<br class="br-d">把成交数据公开到哪一级。</h2>
+      <p class="lead">同样的问题放在别的市场上，答案取决于一件事：平台肯不肯把成交记录拿出来。下面每条都实际打开过，引号里是页面自己的说法。</p>
+    </div>
+    <div class="ref-grid reveal">
+      <a class="ref" href="https://www.ebay.com/help/selling/selling-tools/terapeak-research-and-SEO?id=4853" target="_blank" rel="noopener noreferrer">
+        <p class="ref-k">eBay · 官方调研工具</p>
+        <h3>Product research（Terapeak）</h3>
+        <p>帮助页写明：可查「the last 3 years of eBay sales data」，包括平均成交价、成交价区间、售出率（90 天内卖出的商品）和卖出过该商品的卖家数。</p>
+        <p class="ref-take">平台把 L5 到 L7 做成了产品。闲鱼没有这类公开数据，所以只能手动抽样。</p>
+        <span class="ref-link">ebay.com ↗</span>
+      </a>
+      <a class="ref" href="https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC" target="_blank" rel="noopener noreferrer">
+        <p class="ref-k">日本 · 拍卖平台</p>
+        <h3>Yahoo! JAPAN Auctions「落札相場」</h3>
+        <p>按关键词检索已结束拍卖的落札价格，结果页标题就是「すべての落札相場・落札価格」。</p>
+        <p class="ref-take">成交价可检索，是成熟二手市场的基本功能，不是增值服务。</p>
+        <span class="ref-link">auctions.yahoo.co.jp ↗</span>
+      </a>
+      <a class="ref" href="https://www.watchcount.com/" target="_blank" rel="noopener noreferrer">
+        <p class="ref-k">第三方 · 价格工具</p>
+        <h3>WatchCount</h3>
+        <p>站点标题自述「eBay's Sold Item Prices &amp; Most Popular Live Listings」。</p>
+        <p class="ref-take">成交数据公开之后，第三方才能在上面做工具。数据不公开，工具也就不存在。</p>
+        <span class="ref-link">watchcount.com ↗</span>
+      </a>
+      <a class="ref" href="https://www.pricecharting.com/" target="_blank" rel="noopener noreferrer">
+        <p class="ref-k">第三方 · 价格指南</p>
+        <h3>PriceCharting</h3>
+        <p>「Price Guides for Games, Cards &amp; Comics」，用已成交记录生成价格指南。</p>
+        <p class="ref-take">同一条路：成交记录 → 价格指南。和本站「样本 → 中位数」是同一种计算。</p>
+        <span class="ref-link">pricecharting.com ↗</span>
+      </a>
+      <a class="ref" href="https://www.gradeworkinggroup.org/" target="_blank" rel="noopener noreferrer">
+        <p class="ref-k">方法 · 医学</p>
+        <h3>GRADE</h3>
+        <p>「Grading of Recommendations Assessment, Development and Evaluation」，2000 年成立的工作组：先给证据的确定性分级，再给推荐强度。</p>
+        <p class="ref-take">证据阶梯的思路来源。先问证据有多硬，再下结论。</p>
+        <span class="ref-link">gradeworkinggroup.org ↗</span>
+      </a>
+      <a class="ref" href="https://momtestbook.com/" target="_blank" rel="noopener noreferrer">
+        <p class="ref-k">方法 · 客户访谈</p>
+        <h3>The Mom Test</h3>
+        <p>Rob Fitzpatrick 的访谈方法：别问「你会买吗」，看对方已经做了什么。</p>
+        <p class="ref-take">和「想要 ≠ 成交」是同一个坑：口头兴趣不等于行为。</p>
+        <span class="ref-link">momtestbook.com ↗</span>
+      </a>
+    </div>
+    <h3 class="sub-h sub-h-dark reveal">GitHub 上的同类项目</h3>
+    <ol class="repo-list" id="global-list"></ol>
   </div>
 </section>
 
-<section class="gallery" aria-label="插图">
-  <figure><img data-img="hero" alt="插图：打包台上贴着黄色胶带的包裹、一台旧显示器和裹着气泡膜的平板（AI 生成）" width="960" height="540"><figcaption>插图 A　打包台（<span class="ai">AI 生成</span>，不代表任何真实商品）</figcaption></figure>
-  <figure><img data-img="tags" alt="插图：手写价签，上面画着显示器、耳机等小图标（AI 生成）" width="960" height="720"><figcaption>插图 B　手写价签（<span class="ai">AI 生成</span>，价签上的字没有含义）</figcaption></figure>
-  <figure><img data-img="desk" alt="插图：一双手在桌上整理商品卡片和计数本（AI 生成）" width="960" height="720"><figcaption>插图 C　手动抽样（<span class="ai">AI 生成</span>）</figcaption></figure>
+<section class="tile tile-white" id="design" aria-labelledby="design-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="overline">设计参照</p>
+      <h2 id="design-h" tabindex="-1">GitHub 上星标最高的<br class="br-d">50 个设计系统与组件库。</h2>
+      <p class="lead">从 64 个候选里按星标取前 50，数字来自 GitHub 接口，快照日期 <span id="ds-at">2026-12-17</span>。本站真正读的是其中几家的令牌源码，取用的数值列在下面，没有凭印象写。</p>
+    </div>
+
+    <div class="ds-tools reveal">
+      <div class="chips" id="ds-chips" role="group" aria-label="按类别筛选">
+        <button type="button" class="chip is-on" data-kind="" aria-pressed="true">全部</button>
+        <button type="button" class="chip" data-kind="设计系统" aria-pressed="false">设计系统</button>
+        <button type="button" class="chip" data-kind="组件库" aria-pressed="false">组件库</button>
+        <button type="button" class="chip" data-kind="CSS 框架" aria-pressed="false">CSS 框架</button>
+        <button type="button" class="chip" data-kind="动效" aria-pressed="false">动效</button>
+        <button type="button" class="chip" data-kind="动效组件" aria-pressed="false">动效组件</button>
+        <button type="button" class="chip" data-kind="图标" aria-pressed="false">图标</button>
+        <button type="button" class="chip" data-kind="模板" aria-pressed="false">模板</button>
+      </div>
+      <p class="tiny" id="ds-count" role="status"></p>
+    </div>
+    <ol class="ds-list" id="ds-list"></ol>
+    <noscript><p class="tiny">清单需要 JavaScript，原始表在 <a href="data/design-systems.tsv">data/design-systems.tsv</a>。</p></noscript>
+
+    <p class="tiny reveal">星标衡量的是「有多少人直接用它的代码」，所以品牌设计规范排名偏低：IBM Carbon 第 49、Microsoft FAST 第 50；Shopify Polaris（6.1k）、Salesforce Lightning（3.7k）、Kiwi Orbit（1.4k）、腾讯 TDesign（1.0k）没进前 50；Apple 和 Material 的规范本身不在 GitHub 上。规范写得最完整的恰恰是这一批，所以下面的令牌不只取自前 50。</p>
+
+    <h3 class="sub-h reveal">本站取用了什么</h3>
+    <div class="bento token-bento">
+      <div class="bento-tile tok reveal">
+        <p class="tile-kicker">字体</p>
+        <ul class="tok-list">
+          <li>系统字体栈：SF Pro（Apple 设备）、PingFang SC、Microsoft YaHei，不加载网络字体</li>
+          <li>字号 12 · 14 · 17 · 21 · 24 · 40 · 56–64；正文 17px / 行高 1.47</li>
+          <li>字重只用 400 和 600；负字距只给 21px 以上的拉丁字母和数字，中文标题不加</li>
+          <li>数字一律等宽（tabular-nums），计数时不抖动</li>
+        </ul>
+        <p class="tok-src">出处：Apple DESIGN.md 字体阶梯；Apple HIG · Typography「最小正文 17pt」「避免过细字重」</p>
+      </div>
+      <div class="bento-tile tok reveal">
+        <p class="tile-kicker">间距与圆角</p>
+        <ul class="tok-list">
+          <li>间距 4 · 8 · 12 · 16 · 24 · 32 · 48 · 96，8pt 基准</li>
+          <li>圆角 8（控件）· 12（小卡）· 18（卡片）· 28（大格）· 胶囊（按钮、标签）</li>
+          <li>触控目标不小于 44px</li>
+        </ul>
+        <p class="tok-src">出处：Apple DESIGN.md 圆角 5 / 8 / 11 / 18 / 胶囊、间距 4 / 8 / 12 / 17 / 24 / 32 / 48 / 80；Fluent borderRadius 2–32px；Tailwind --radius-* 0.125–2rem</p>
+      </div>
+      <div class="bento-tile tok reveal">
+        <p class="tile-kicker">颜色</p>
+        <ul class="tok-list">
+          <li>单一交互色：Action Blue #0066cc（链接）、#0071e3（按钮）、暗底 #2997ff</li>
+          <li>画布只有四种：白 #fff、米白 #f5f5f7、墨色 #1d1d1f、暗色块 #161617</li>
+          <li>证据色带三色：灰 #6e6e73、橙 #b25000、绿 #1f7a33，配白字对比度都不低于 4.5</li>
+        </ul>
+        <p class="tok-src">出处：Apple DESIGN.md 颜色令牌；对比度按 WCAG 2.2 AA 自测，结果见「验证」</p>
+      </div>
+      <div class="bento-tile tok reveal">
+        <p class="tile-kicker">层次与描边</p>
+        <ul class="tok-list">
+          <li>卡片不加阴影，只用 1px 发丝线 rgba(0,0,0,.08)；暗底上用 rgba(255,255,255,.1)</li>
+          <li>层次靠底色切换：白、米白、黑交替，色块本身就是分隔</li>
+          <li>吸顶导航：80% 黑 + backdrop-filter: saturate(180%) blur(20px)</li>
+        </ul>
+        <p class="tok-src">出处：Apple DESIGN.md「全系统只有产品图带一层阴影，卡片、按钮、文字都不加」</p>
+      </div>
+      <div class="bento-tile tok tok-wide reveal">
+        <p class="tile-kicker">控件状态</p>
+        <ul class="tok-list tok-cols">
+          <li>每个控件都定义 hover、active、focus-visible、disabled、empty、error 六种状态</li>
+          <li>按下 scale(0.95)；聚焦 2px 实线环 + 2px 偏移；禁用 50% 透明</li>
+          <li>颜色永远配文字或形状，不单独承载信息</li>
+          <li>空状态、错误状态、加载状态都有文案，不留空白</li>
+        </ul>
+        <p class="tok-src">出处：Apple DESIGN.md（active scale 0.95、focus 2px）；Headless UI、Radix Primitives、Base UI 的「行为与样式分层」做法</p>
+      </div>
+    </div>
+
+    <h3 class="sub-h reveal">动效细节</h3>
+    <p class="lead lead-s reveal">原则来自 Apple HIG · Motion：动效要有目的，要可以关闭，反馈动画要短而准，高频交互不加动效，不让人等动画。</p>
+    <div class="scroll reveal" tabindex="0" role="region" aria-label="表格，内容较宽时可以横向滚动"><table class="tbl tbl-motion">
+      <thead><tr><th scope="col">元素</th><th scope="col">动的属性</th><th scope="col">时长</th><th scope="col">缓动</th><th scope="col">触发</th><th scope="col">开启「减少动态效果」时</th></tr></thead>
+      <tbody>
+        <tr><td>首屏大数字</td><td>文本（等宽数字）</td><td class="num">900ms</td><td>decelerate</td><td>进入视口，只一次</td><td>直接显示最终值</td></tr>
+        <tr><td>区块进场</td><td>opacity + translateY(12px)</td><td class="num">400ms，逐格错开 40ms</td><td>decelerate</td><td>进入视口 12%，只一次</td><td>无位移、无透明度变化</td></tr>
+        <tr><td>看板筛选后重排</td><td>opacity + translateY(6px)</td><td class="num">250ms，错开 15ms</td><td>standard</td><td>切换品类或排序</td><td>立即显示</td></tr>
+        <tr><td>阶梯图高亮</td><td>outline-color、transform</td><td class="num">150ms</td><td>standard</td><td>点选某一级</td><td>只变色</td></tr>
+        <tr><td>阈值圆环</td><td>stroke-dashoffset</td><td class="num">600ms</td><td>decelerate</td><td>汇总卡片出现</td><td>直接画满</td></tr>
+        <tr><td>按钮</td><td>transform: scale(0.95)</td><td class="num">100ms</td><td>standard</td><td>按下</td><td>不缩放</td></tr>
+        <tr><td>链接、按钮与聚焦</td><td>color、background-color、box-shadow、outline-color</td><td class="num">150ms</td><td>standard</td><td>悬停、聚焦</td><td>只变色</td></tr>
+        <tr><td>导航底部分隔线</td><td>opacity</td><td class="num">150ms</td><td>standard</td><td>滚动超过 8px</td><td>直接显示</td></tr>
+        <tr><td>锚点跳转</td><td>scroll-behavior: smooth</td><td class="num">由浏览器决定</td><td>—</td><td>点目录</td><td>瞬间跳转</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="rules reveal">
+      <li><b>只动 transform、opacity 和颜色类属性</b>（圆环的 stroke-dashoffset 除外），不碰 width、height、top、left、margin 这些会触发重排的属性。</li>
+      <li><b>四档时长</b>：100ms 按下、150ms 变色、250ms 位移、400ms 进场。Fluent 是 50–500ms 共八档，Polaris 是 50–500ms 每 50ms 一档，这里收窄到四档。</li>
+      <li><b>三条缓动</b>：decelerate <span class="mono">cubic-bezier(0.1, 0.9, 0.2, 1)</span> 进场、accelerate <span class="mono">cubic-bezier(0.9, 0.1, 1, 0.2)</span> 退场、standard <span class="mono">cubic-bezier(0.33, 0, 0.67, 1)</span> 状态变化，取自 Fluent 的 curveDecelerateMax、curveAccelerateMax、curveEasyEase。</li>
+      <li><b>进场只播一次</b>，用 IntersectionObserver，不随滚动反复触发；IntersectionObserver 不可用时直接显示。</li>
+      <li><b>尊重 prefers-reduced-motion</b>：时长归零、不计数、不位移，信息一点不少。</li>
+    </ul>
+    <details class="more reveal"><summary>读过的令牌源码</summary><div class="more-body"><ul>
+      <li><a href="https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/apple/DESIGN.md" target="_blank" rel="noopener noreferrer">VoltAgent/awesome-design-md · design-md/apple/DESIGN.md</a>（MIT）：Apple 的颜色、字体阶梯、圆角、间距、组件规则。</li>
+      <li><a href="https://github.com/microsoft/fluentui/blob/master/packages/tokens/src/global/curves.ts" target="_blank" rel="noopener noreferrer">microsoft/fluentui · tokens/src/global/curves.ts</a> 与同目录 durations.ts、borderRadius.ts、strokeWidths.ts：曲线 9 条；时长 50 / 100 / 150 / 200 / 250 / 300 / 400 / 500ms；圆角 2 / 4 / 6 / 8 / 12 / 16 / 24 / 32px；描边 1 / 2 / 3 / 4px。</li>
+      <li><a href="https://github.com/Shopify/polaris/blob/main/polaris-tokens/src/themes/base/motion.ts" target="_blank" rel="noopener noreferrer">Shopify/polaris · polaris-tokens/src/themes/base/motion.ts</a>：motion-duration-0 到 500，步长 50ms；motion-ease-out <span class="mono">cubic-bezier(0.19, 0.91, 0.38, 1)</span>。</li>
+      <li><a href="https://github.com/ant-design/ant-design/blob/master/components/theme/themes/seed.ts" target="_blank" rel="noopener noreferrer">ant-design/ant-design · components/theme/themes/seed.ts</a>：motionUnit 0.1s、borderRadius 6、fontSize 14、sizeUnit 4、motionEaseOut <span class="mono">cubic-bezier(0.215, 0.61, 0.355, 1)</span>。</li>
+      <li><a href="https://github.com/tailwindlabs/tailwindcss/blob/main/packages/tailwindcss/theme.css" target="_blank" rel="noopener noreferrer">tailwindlabs/tailwindcss · packages/tailwindcss/theme.css</a>：--radius-xs 到 --radius-4xl（0.125–2rem）、--ease-in / out / in-out、默认过渡 150ms。</li>
+      <li><a href="https://appleslides.com/" target="_blank" rel="noopener noreferrer">appleslides.com</a> 首页实测：近黑画布 #0a0a0a、便当格布局、格子圆角 16–24px、卡片过渡 <span class="mono">transform .3s ease</span>、系统字体栈、毛玻璃。</li>
+      <li><a href="https://developer.apple.com/design/human-interface-guidelines/typography" target="_blank" rel="noopener noreferrer">Apple HIG · Typography</a> 与 <a href="https://developer.apple.com/design/human-interface-guidelines/motion" target="_blank" rel="noopener noreferrer">Apple HIG · Motion</a>：最小正文 17pt；动效要有目的、可关闭、短而准。</li>
+    </ul></div></details>
+  </div>
 </section>
-<article class="doc">
-<blockquote>
-<p>来源对话：Grok「闲鱼品类市场调研与细分机会」。用户想让 Grok 用自己已登录的闲鱼账号，调研显示器、平板、数码配件、家具、办公用品、摆摊设备、设计服务 7 类，逐条记录型号、成色、价格、日期、地区、交付方式、评价、竞争和已售证据，并且要求严格区分挂牌价、想要人数、评价、已售标识和真实成交金额；不联系卖家、不下单、不发布、不收集联系方式；最后给出 20 个细分并附证据链接。Grok 回复说网页版登录后弹出「非法访问」拦截，它改用搜索引擎收录的闲鱼页面整理了 20 个细分，但证据链接只写成「goofish.com/item」，没有完整网址。本站所有来自对话的价格、想要人数都是 <strong>来源：用户 Grok 对话，未独立核验</strong>。本站没有访问闲鱼，也没有补充任何价格或销量。</p>
-</blockquote>
-<h2 id="s01">01 方案</h2>
-<h3>专家 4 问</h3>
-<ol>
-<li><strong>用户真正要的是什么？</strong> 不是一份 20 行的清单，而是「哪个细分我投入小、能卖得动」的判断。判断要靠证据，而对话交出来的是 0 条可打开的链接。所以最有用的东西是一套能自己补证据、并且不会把「想要」误当「成交」的流程。</li>
-<li><strong>对话里的证据到了哪一级？</strong> 把信号从弱到强排成 7 级：挂牌价 → 想要人数 → 卖家信用 → 卖家宣称销量 → 状态标识（卖掉了 / 已下架）→ 公开评价文字 → 真实成交金额。20 个细分里最高只到第 5 级（S02、S04、S08 提到了「卖掉了」或已售），没有一个到「评价文字」或「成交金额」。S20 连价格都没有。</li>
-<li><strong>合规边界在哪？</strong> 用户自己划了线：不联系、不下单、不发布、不收集联系方式。再加两条：不绕过平台的反爬拦截（Grok 碰到的「非法访问」就是边界），不批量抓取。所以工具只做「你自己看、你自己记」，并且在录入时拦下疑似手机号、微信号、QQ 号。</li>
-<li><strong>怎么知道一个细分值得做？</strong> 同一细分抽样 ≥ 8 条（建议值），看「卖掉了」占比、评价数、卖家是否多件同类持续在售、价格是否集中。想要人数高只能说明有人感兴趣，也可能说明竞争者多。</li>
-</ol>
-<h3>重写后的需求（①–⑤）</h3>
-<p>① <strong>用户和触发点</strong>：想在闲鱼做个人副业、手里没有本钱压库存的人；触发点是「看到某类东西好像很多人想要，想知道是不是真的能卖」。（推断）</p>
-<p>② <strong>MVP</strong>：本站验证台。A 看板：对话里的 20 个细分，标出每个停在证据阶梯第几级、可打开链接数（都是 0）；B 抽样录入：12 个字段，挂牌价、想要人数、状态、评价数分开记，只收 goofish.com 链接，拦截联系方式，标题里的二手暗语会提示；C 按细分汇总：挂牌价中位数、价格离散度、「卖掉了」占比、已下架不计成交、证据完整度、建议结论（待抽样 / 弱信号 / 值得深挖 / 证据较充分），阈值可调；D 导入导出 CSV / JSON。数据只存在本机浏览器。</p>
-<p>③ <strong>定价阶梯（建议值）</strong>：工具免费；¥19 「抽样模板 + 7 类品类检查清单」；¥99 一个细分的抽样复核（用户提供自己抽的样本表，帮看结论是否站得住）。都是建议值，未验证。</p>
-<p>④ <strong>7 天验证</strong>：D1 从看板挑 3 个细分（建议从对话列为高优先、但证据只到 L2–L3 的开始，比如 S01 便携屏、S06 耳机补配、S07 固态硬盘）；D2–D4 每天在自己账号里手动看，每个细分记 ≥ 8 条；D5 看汇总，淘汰「弱信号」；D6 对「值得深挖」的细分再补 8 条，重点记评价数和卖家多件在售；D7 决定是否小批量试卖。阈值（建议值）：「卖掉了」占比 ≥ 25%、评价数中位数 ≥ 3、多件在售卖家 ≥ 30%、留了链接的样本 ≥ 80% 才算证据较充分。</p>
-<p>⑤ <strong>标题、展示结构、风险</strong>：标题「闲鱼细分市场验证台」；首屏先说清「对话没能进入闲鱼」，再是看板和录入；最大风险是「卖掉了」标识可能是卖家自己标的，所以结论只决定「要不要继续抽样」，不决定「能赚多少」。</p>
-<h2 id="s02">02 年薪四档的 AI 思维（推断）</h2>
-<table>
-<thead>
-<tr>
-<th>档位</th>
-<th>怎么用 AI 做这件事</th>
-<th>评估闭环</th>
-<th>对抗检查</th>
-<th>目标函数</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>30–80w</td>
-<td>让 AI 列出「闲鱼上好卖的东西」</td>
-<td>看清单读起来顺不顺</td>
-<td>无</td>
-<td>清单长度</td>
-</tr>
-<tr>
-<td>100–300w</td>
-<td>给 AI 固定字段表，要求每条附链接；人工抽查</td>
-<td>每周抽 5 条链接能否打开、价格是否对得上</td>
-<td>问「这个想要人数是成交吗」</td>
-<td>有链接的条目占比</td>
-</tr>
-<tr>
-<td>500w–千万</td>
-<td>把证据分级写成规则：AI 只能整理，结论由抽样数据算；每个细分记录「证据停在哪一级」</td>
-<td>每个细分的判断在 2 周后回看：真的卖出去了吗，误判率多少</td>
-<td>专门找反例：同细分「已下架」多、价格离散大、卖家单件偶发</td>
-<td>误判率 × 投入成本最小</td>
-</tr>
-<tr>
-<td>上亿</td>
-<td>把「验证细分」做成可复制的流程和数据资产：不同城市、不同品类、不同时间的抽样可比较</td>
-<td>用真实试卖结果回校阈值</td>
-<td>平台规则、反爬、数据伪造（刷想要、假已售）都当作攻击面</td>
-<td>可复用的验证准确度</td>
-</tr>
-</tbody>
-</table>
-<p>以上全部是推断，用来说明「同一件事，差别在评估闭环和对抗检查有多硬」。</p>
-<h2 id="s03">03 GitHub 仓库调研</h2>
-<p>查询时间 2026-12-17（上海时间），每个仓库都用 GitHub 接口读了默认分支最新提交和许可证文件，调用包在 flock /tmp/sidebiz-github.lock 内串行。★ 为查询时的数字。评分：适配 40 / 协同 30 / 追踪恢复 20 / 维护许可 10，评分是编者判断。</p>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>仓库</th>
-<th>★</th>
-<th>许可</th>
-<th>最新提交</th>
-<th>适配</th>
-<th>协同</th>
-<th>追踪</th>
-<th>维护</th>
-<th>总分</th>
-<th>状态</th>
-<th>可借机制</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td><a href="https://github.com/simonw/datasette">simonw/datasette</a></td>
-<td>11,823</td>
-<td>Apache-2.0</td>
-<td>1b5acfa 2026-12-16</td>
-<td>28</td>
-<td>26</td>
-<td>16</td>
-<td>10</td>
-<td><strong>80</strong></td>
-<td>实测通过</td>
-<td>把 CSV 变成可查询、可分享的只读数据站，自带 JSON API</td>
-<td>t3：25 条虚构样本导入 SQLite 后按细分聚合</td>
-</tr>
-<tr>
-<td>2</td>
-<td><a href="https://github.com/Domainsun/awesome-chinese-secondhand-slang">Domainsun/awesome-chinese-secondhand-slang</a></td>
-<td>946</td>
-<td>MIT</td>
-<td>8497083 2026-10-19</td>
-<td>34</td>
-<td>24</td>
-<td>12</td>
-<td>9</td>
-<td><strong>79</strong></td>
-<td>实测通过</td>
-<td>二手黑话 / 成色暗语词典，带买家建议和风险等级</td>
-<td>t3：149 条 / 5,082 个变体 / 27 类；只用成色类</td>
-</tr>
-<tr>
-<td>3</td>
-<td><a href="https://github.com/Usagi-org/ai-goofish-monitor">Usagi-org/ai-goofish-monitor</a></td>
-<td>22,355</td>
-<td>MIT</td>
-<td>7b9f9e5 2026-12-13</td>
-<td>36</td>
-<td>20</td>
-<td>14</td>
-<td>8</td>
-<td><strong>78</strong></td>
-<td>实测受限</td>
-<td>Playwright + AI 定时监控闲鱼关键词</td>
-<td>需要闲鱼登录态和 AI 接口密钥，属自动访问，未运行</td>
-</tr>
-<tr>
-<td>4</td>
-<td><a href="https://github.com/frictionlessdata/frictionless-py">frictionlessdata/frictionless-py</a></td>
-<td>864</td>
-<td>MIT</td>
-<td>a89290d 2026-11-24</td>
-<td>26</td>
-<td>24</td>
-<td>16</td>
-<td>9</td>
-<td><strong>75</strong></td>
-<td>实测通过</td>
-<td>给表格定 schema 并校验</td>
-<td>t3 附加：示例表 12 字段 25 行 0 错误</td>
-</tr>
-<tr>
-<td>5</td>
-<td><a href="https://github.com/ArchiveBox/ArchiveBox">ArchiveBox/ArchiveBox</a></td>
-<td>29,226</td>
-<td>MIT</td>
-<td>81a9c9a 2026-12-17</td>
-<td>26</td>
-<td>22</td>
-<td>16</td>
-<td>9</td>
-<td><strong>73</strong></td>
-<td>源码或文档可见</td>
-<td>网页证据快照（HTML / PDF / 截图）</td>
-<td>最值得移植：证据快照</td>
-</tr>
-<tr>
-<td>6</td>
-<td><a href="https://github.com/dgtlmoon/changedetection.io">dgtlmoon/changedetection.io</a></td>
-<td>36,476</td>
-<td>Apache-2.0</td>
-<td>6d7089f 2026-12-16</td>
-<td>24</td>
-<td>22</td>
-<td>16</td>
-<td>10</td>
-<td><strong>72</strong></td>
-<td>源码或文档可见</td>
-<td>网页变化监测</td>
-<td>只适合监测自己有权访问的页面</td>
-</tr>
-<tr>
-<td>7</td>
-<td><a href="https://github.com/simonw/sqlite-utils">simonw/sqlite-utils</a></td>
-<td>2,292</td>
-<td>Apache-2.0</td>
-<td>ede1f8f 2026-12-14</td>
-<td>22</td>
-<td>24</td>
-<td>14</td>
-<td>10</td>
-<td><strong>70</strong></td>
-<td>实测通过</td>
-<td>CSV 一行命令进 SQLite</td>
-<td>t3 中与 datasette 一起用</td>
-</tr>
-<tr>
-<td>8</td>
-<td><a href="https://github.com/OpenRefine/OpenRefine">OpenRefine/OpenRefine</a></td>
-<td>12,235</td>
-<td>BSD-3-Clause</td>
-<td>40ebddc 2026-12-15</td>
-<td>24</td>
-<td>22</td>
-<td>12</td>
-<td>10</td>
-<td><strong>68</strong></td>
-<td>源码或文档可见</td>
-<td>聚类清洗不一致的型号名</td>
-<td>100× 时做型号标准化</td>
-</tr>
-<tr>
-<td>9</td>
-<td><a href="https://github.com/fancyboi999/goofish-cli">fancyboi999/goofish-cli</a></td>
-<td>574</td>
-<td>Apache-2.0</td>
-<td>2cfc679 2026-12-14</td>
-<td>30</td>
-<td>18</td>
-<td>12</td>
-<td>7</td>
-<td><strong>67</strong></td>
-<td>源码或文档可见</td>
-<td>闲鱼命令行 / MCP 自动化</td>
-<td>需要登录态，涉及平台规则，未运行</td>
-</tr>
-<tr>
-<td>10</td>
-<td><a href="https://github.com/great-expectations/great_expectations">great-expectations/great_expectations</a></td>
-<td>11,992</td>
-<td>Apache-2.0（仓库已迁到 fivetran/great_expectations）</td>
-<td>8af0e83 2026-12-15</td>
-<td>20</td>
-<td>22</td>
-<td>14</td>
-<td>9</td>
-<td><strong>65</strong></td>
-<td>源码或文档可见</td>
-<td>数据质量断言</td>
-<td>比 frictionless 重</td>
-</tr>
-<tr>
-<td>11</td>
-<td><a href="https://github.com/duckdb/duckdb">duckdb/duckdb</a></td>
-<td>44,044</td>
-<td>MIT</td>
-<td>91843ab 2026-12-16</td>
-<td>18</td>
-<td>22</td>
-<td>14</td>
-<td>10</td>
-<td><strong>64</strong></td>
-<td>源码或文档可见</td>
-<td>本地分析型 SQL</td>
-<td>样本上万时用</td>
-</tr>
-<tr>
-<td>12</td>
-<td><a href="https://github.com/pandas-dev/pandas">pandas-dev/pandas</a></td>
-<td>50,800</td>
-<td>BSD-3-Clause</td>
-<td>3260ed1 2026-12-17</td>
-<td>18</td>
-<td>22</td>
-<td>12</td>
-<td>10</td>
-<td><strong>62</strong></td>
-<td>源码或文档可见</td>
-<td>表格分析</td>
-<td></td>
-</tr>
-<tr>
-<td>13</td>
-<td><a href="https://github.com/microsoft/playwright">microsoft/playwright</a></td>
-<td>102,712</td>
-<td>Apache-2.0</td>
-<td>d4b2d94 2026-12-17</td>
-<td>14</td>
-<td>22</td>
-<td>16</td>
-<td>10</td>
-<td><strong>62</strong></td>
-<td>源码或文档可见</td>
-<td>浏览器自动化</td>
-<td>本站只用它测自己的页面</td>
-</tr>
-<tr>
-<td>14</td>
-<td><a href="https://github.com/streamlit/streamlit">streamlit/streamlit</a></td>
-<td>46,802</td>
-<td>Apache-2.0</td>
-<td>95e35ac 2026-12-17</td>
-<td>16</td>
-<td>22</td>
-<td>12</td>
-<td>10</td>
-<td><strong>60</strong></td>
-<td>源码或文档可见</td>
-<td>Python 快速做数据小应用</td>
-<td></td>
-</tr>
-<tr>
-<td>15</td>
-<td><a href="https://github.com/webrecorder/browsertrix-crawler">webrecorder/browsertrix-crawler</a></td>
-<td>1,217</td>
-<td>AGPL-3.0</td>
-<td>09aa8fe 2026-12-11</td>
-<td>18</td>
-<td>20</td>
-<td>14</td>
-<td>6</td>
-<td><strong>58</strong></td>
-<td>源码或文档可见</td>
-<td>高保真网页归档爬虫</td>
-<td>AGPL；批量爬取不符合本方向边界</td>
-</tr>
-<tr>
-<td>16</td>
-<td><a href="https://github.com/apache/echarts">apache/echarts</a></td>
-<td>67,970</td>
-<td>Apache-2.0</td>
-<td>51b1f21 2026-12-15</td>
-<td>16</td>
-<td>20</td>
-<td>10</td>
-<td>10</td>
-<td><strong>56</strong></td>
-<td>源码或文档可见</td>
-<td>图表</td>
-<td></td>
-</tr>
-<tr>
-<td>17</td>
-<td><a href="https://github.com/metabase/metabase">metabase/metabase</a></td>
-<td>50,977</td>
-<td>AGPL-3.0（主体，见 LICENSE-AGPL.txt）+ 企业版目录另授权</td>
-<td>c48e07f 2026-12-17</td>
-<td>16</td>
-<td>20</td>
-<td>12</td>
-<td>6</td>
-<td><strong>54</strong></td>
-<td>源码或文档可见</td>
-<td>自助 BI</td>
-<td>多人协作时才需要</td>
-</tr>
-<tr>
-<td>18</td>
-<td><a href="https://github.com/shaxiu/XianyuAutoAgent">shaxiu/XianyuAutoAgent</a></td>
-<td>10,069</td>
-<td>GPL-3.0</td>
-<td>540bbc2 2026-06-10</td>
-<td>10</td>
-<td>14</td>
-<td>10</td>
-<td>5</td>
-<td><strong>39</strong></td>
-<td>源码或文档可见</td>
-<td>闲鱼自动客服机器人</td>
-<td>反面例子：自动对话与「不联系」冲突</td>
-</tr>
-</tbody>
-</table>
-<p>每仓一张中文 SVG：<a href="media/repos/01.svg">01</a>、<a href="media/repos/02.svg">02</a>、<a href="media/repos/03.svg">03</a>、<a href="media/repos/04.svg">04</a>、<a href="media/repos/05.svg">05</a>、<a href="media/repos/06.svg">06</a>、<a href="media/repos/07.svg">07</a>、<a href="media/repos/08.svg">08</a>、<a href="media/repos/09.svg">09</a>、<a href="media/repos/10.svg">10</a>、<a href="media/repos/11.svg">11</a>、<a href="media/repos/12.svg">12</a>、<a href="media/repos/13.svg">13</a>、<a href="media/repos/14.svg">14</a>、<a href="media/repos/15.svg">15</a>、<a href="media/repos/16.svg">16</a>、<a href="media/repos/17.svg">17</a>、<a href="media/repos/18.svg">18</a></p>
-<p><figure class="fig"><img alt="三分支图：正常、超时、人工退回" src="media/branches.svg" width="680" height="470" loading="lazy"><figcaption>一个细分从线索到结论的三条分支（SVG 示意图）</figcaption></figure></p>
-<details class="rcards"><summary>展开 18 张仓库评分卡（SVG）</summary><div class="rgrid"><figure><img src="media/repos/01.svg" alt="simonw/datasette 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/02.svg" alt="Domainsun/awesome-chinese-secondhand-slang 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/03.svg" alt="Usagi-org/ai-goofish-monitor 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/04.svg" alt="frictionlessdata/frictionless-py 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/05.svg" alt="ArchiveBox/ArchiveBox 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/06.svg" alt="dgtlmoon/changedetection.io 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/07.svg" alt="simonw/sqlite-utils 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/08.svg" alt="OpenRefine/OpenRefine 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/09.svg" alt="fancyboi999/goofish-cli 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/10.svg" alt="great-expectations/great_expectations 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/11.svg" alt="duckdb/duckdb 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/12.svg" alt="pandas-dev/pandas 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/13.svg" alt="microsoft/playwright 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/14.svg" alt="streamlit/streamlit 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/15.svg" alt="webrecorder/browsertrix-crawler 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/16.svg" alt="apache/echarts 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/17.svg" alt="metabase/metabase 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/18.svg" alt="shaxiu/XianyuAutoAgent 评分卡" width="560" height="260" loading="lazy"></figure></div></details><h3>Top 3 实测</h3>
-<ol>
-<li><strong>simonw/datasette（+ sqlite-utils）— 实测通过</strong>。命令：python3 -m venv v &amp;&amp; v/bin/pip install datasette sqlite-utils &amp;&amp; sh trials/t3_datasette.sh。把 25 条虚构样本导入 SQLite，用 Datasette 的 JSON 接口按细分聚合：S01 共 9 条、平均挂牌价 1012 元、卖掉了 3 条；S06 共 8 条、平均挂牌价 26 元、卖掉了 3 条；S09 共 8 条、平均挂牌价 270 元、卖掉了 0 条。数据是虚构的，只证明「导出的 CSV 可以直接进数据库查询」。版本 datasette 0.65.7。</li>
-<li><strong>Domainsun/awesome-chinese-secondhand-slang — 实测通过</strong>。命令：git clone --depth 1 https://github.com/Domainsun/awesome-chinese-secondhand-slang.git slang &amp;&amp; python3 trials/t3_slang.py。读 data/slang-dictionary.json：149 条、5082 个变体、27 个类别，和本方向品类相关的 20 条。README 里自报的数字前后不一致（4,476+ / 4,569+ / 徽章 5,082,569+），以实测为准。该仓库也收录「规避平台审核」类条目，本站只取 condition-slang 类 7 条做验货提示。</li>
-<li><strong>Usagi-org/ai-goofish-monitor — 实测受限</strong>。原因：它要用闲鱼登录态（cookie）和 AI 接口密钥，用 Playwright 定时自动访问闲鱼。按规范本站不读取或使用任何 cookie / 密钥，也不自动访问闲鱼，所以没运行。若你自己决定试用，可复制命令（官方 README 方式）：git clone https://github.com/Usagi-org/ai-goofish-monitor.git &amp;&amp; cd ai-goofish-monitor &amp;&amp; cp .env.example .env（自己填写，勿外传）&amp;&amp; docker compose up -d。请先确认符合闲鱼用户协议。
-附加：<strong>frictionless-py — 实测通过</strong>。frictionless validate demo-samples.csv：通过，12 个字段、25 行、0 个错误。第一次运行报「path is not safe」（frictionless 默认拒绝上级目录路径），改为先复制到当前目录再校验。版本 5.21.0。</li>
-</ol>
-<h3>最值得移植的机制</h3>
-<p><strong>ArchiveBox 的「证据快照」</strong>：每条样本不只存链接，还存抓取时间和页面快照，链接失效后还能回看当时看到的价格和状态。对话的问题正是证据链接丢了。下一步可以在录入时让用户手动保存页面截图或 PDF（不自动抓取），样本表里加「快照文件名 + 记录时间」两列。</p>
-<p>其次是 <strong>frictionless 的表结构校验</strong>：样本表有固定字段和类型，导入前先校验（本站已做了简单版，t3 里用 frictionless 校验了示例表 12 个字段、25 行、0 错误）。</p>
-<p>反面例子：<strong>XianyuAutoAgent</strong> 是自动回复买家的客服机器人，和「不联系卖家、不自动化」相冲突，只列出来说明不该走的方向；<strong>ai-goofish-monitor</strong> 和 <strong>goofish-cli</strong> 需要登录态自动访问闲鱼，涉及平台规则，本站不运行。</p>
-<h2 id="s04">04 第一性原理 7 问</h2>
-<ol>
-<li><strong>「有市场」最底层是什么？</strong> 有人在某个价格上真的付了钱，而且不止一次。</li>
-<li><strong>公开页面能看到「付钱」吗？</strong> 基本看不到成交金额。能看到的最接近的是「卖掉了」标识和买家评价。</li>
-<li><strong>想要人数代表什么？</strong> 点了收藏或「想要」的人数。可能是潜在买家，也可能是同行在看价格。它和成交之间没有稳定换算。</li>
-<li><strong>最小的可信样本是什么？</strong> 同一细分、同一时段、同一成色档的若干条在售与已售记录。8 条是建议值，不是统计意义上的充分。</li>
-<li><strong>我手里真正的约束是什么？</strong> 不能自动抓、不能联系、个人时间有限。所以要能「一天记 10 条、10 分钟看结论」。</li>
-<li><strong>对话最大的缺口是什么？</strong> 证据链接没保存。没有链接，所有数字都无法回查。</li>
-<li><strong>什么会让结论翻转？</strong> 「卖掉了」是卖家自标的、评价是刷的、价格离散极大（说明不是一个市场）。工具把这些单列出来，不合成一个分数。</li>
-</ol>
-<p><strong>结论行动</strong>：先不相信清单，相信抽样。用验证台从 3 个细分开始，每个记满 8 条带链接的样本，第 5 天看汇总再决定是否继续。所有对话数字保留「未独立核验」标注，直到你自己的样本替代它们。</p>
-<h2 id="s05">05 网站与工具</h2>
-<ul>
-<li>交互工具：本页顶部「验证台」（A 看板 / B 录入 / C 汇总 / D 导入导出），代码在 lib/niche-core.js 和 app.js，零依赖，数据存 localStorage。</li>
-<li>20 个细分数据：data/segments.js，全部转录自对话并带来源标注。</li>
-<li>成色暗语：data/condition-slang.js，摘自 awesome-chinese-secondhand-slang（MIT）condition-slang 类 7 条，只用于提示买家验货。该仓库还收录了「规避平台审核」类条目，本站不采用。</li>
-<li>虚构示例：samples/demo-samples.csv，25 条，型号写成「示例A/B/C」，不代表真实市场。</li>
-<li>插图：3 张由图像生成工具生成，页面上都标了「AI 生成」。</li>
-<li>视觉风格：「快递面单·打包台」，传送带灰底 + 面单白卡 + 封箱胶带黄 + 条码黑 + 红章，已登记在 STYLES_CLAIMED.md。</li>
-</ul>
-<h2 id="s06">06 100 倍放大（只分析，不改代码）</h2>
-<table>
-<thead>
-<tr>
-<th>放大的东西</th>
-<th>1× 现在</th>
-<th>100× 时会出什么问题</th>
-<th>该怎么准备</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>样本量</td>
-<td>几十条，localStorage</td>
-<td>几千条后浏览器存储上限约 5MB，表格渲染变慢</td>
-<td>换 IndexedDB 或 SQLite（t3 已验证 sqlite-utils + Datasette 能直接吃导出的 CSV）</td>
-</tr>
-<tr>
-<td>用户数</td>
-<td>1 人</td>
-<td>多人抽同一细分，样本重复</td>
-<td>用商品链接里的 id 去重</td>
-</tr>
-<tr>
-<td>细分数</td>
-<td>20</td>
-<td>2000 个细分，人工命名不一致</td>
-<td>品类树 + 型号标准化（OpenRefine 式聚类）</td>
-</tr>
-<tr>
-<td>时间跨度</td>
-<td>一周</td>
-<td>价格随季节和新品发布漂移</td>
-<td>每条样本带记录日期，汇总按周切片</td>
-</tr>
-<tr>
-<td>证据</td>
-<td>链接</td>
-<td>链接大量失效</td>
-<td>证据快照（ArchiveBox 机制），人工保存</td>
-</tr>
-<tr>
-<td>平台规则</td>
-<td>手动查看</td>
-<td>有人想自动化</td>
-<td>明确不做自动抓取；规则变更时首页公告</td>
-</tr>
-<tr>
-<td>数据伪造</td>
-<td>不考虑</td>
-<td>刷想要、假已售</td>
-<td>价格离散度、卖家多件在售、评价文字作交叉检查</td>
-</tr>
-<tr>
-<td>付费</td>
-<td>无</td>
-<td>有人为结论付费</td>
-<td>结论只写「是否继续抽样」，不承诺收益</td>
-</tr>
-</tbody>
-</table>
-<h2 id="s07">07 20 项风险（对照 HMI 主线）</h2>
-<p>用户主线是从游戏交互设计转向汽车 HMI / 智能座舱。这个站是副业验证工具，下面检查它和主线的冲突与可复用点。</p>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>风险</th>
-<th>对 HMI 主线的影响</th>
-<th>处理</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>时间被抽样吃掉</td>
-<td>挤占作品集时间</td>
-<td>每天上限 30 分钟（建议值）</td>
-</tr>
-<tr>
-<td>2</td>
-<td>闲鱼副业和求职形象不搭</td>
-<td>面试官看到可能疑惑</td>
-<td>作品集只展示「证据分级 + 表单设计」，不展示买卖</td>
-</tr>
-<tr>
-<td>3</td>
-<td>触碰平台规则</td>
-<td>账号风险</td>
-<td>只手动查看，不自动化</td>
-</tr>
-<tr>
-<td>4</td>
-<td>误把想要当成交</td>
-<td>决策失误</td>
-<td>工具里分开字段，已下架不计成交</td>
-</tr>
-<tr>
-<td>5</td>
-<td>记录了他人隐私</td>
-<td>法律与声誉</td>
-<td>不录昵称和联系方式，表单拦截</td>
-</tr>
-<tr>
-<td>6</td>
-<td>对话数据被当事实引用</td>
-<td>误导</td>
-<td>每条带来源标注</td>
-</tr>
-<tr>
-<td>7</td>
-<td>示例数据被当真</td>
-<td>误导</td>
-<td>型号写「示例」，页面标虚构</td>
-</tr>
-<tr>
-<td>8</td>
-<td>样本太少就下结论</td>
-<td>误判</td>
-<td>少于 8 条一律「待抽样」</td>
-</tr>
-<tr>
-<td>9</td>
-<td>阈值拍脑袋</td>
-<td>误判</td>
-<td>标建议值、可调、2 周后回校</td>
-</tr>
-<tr>
-<td>10</td>
-<td>只看显示器类</td>
-<td>和 HMI 显示屏知识混淆</td>
-<td>不混；但显示器参数知识对座舱屏有帮助（推断）</td>
-</tr>
-<tr>
-<td>11</td>
-<td>工具不维护</td>
-<td>资产贬值</td>
-<td>零依赖，静态站</td>
-</tr>
-<tr>
-<td>12</td>
-<td>浏览器换了数据丢</td>
-<td>白干</td>
-<td>每次结束导出 CSV</td>
-</tr>
-<tr>
-<td>13</td>
-<td>品类太散</td>
-<td>精力分散</td>
-<td>一次最多 3 个细分</td>
-</tr>
-<tr>
-<td>14</td>
-<td>被认为是爬虫工具</td>
-<td>声誉</td>
-<td>首页写明不抓取</td>
-</tr>
-<tr>
-<td>15</td>
-<td>交互设计能力没体现</td>
-<td>作品集价值低</td>
-<td>把「证据阶梯」作为信息设计案例写一页复盘（可复用到座舱告警分级）</td>
-</tr>
-<tr>
-<td>16</td>
-<td>中文暗语词表含规避审核条目</td>
-<td>合规</td>
-<td>只用成色类 7 条</td>
-</tr>
-<tr>
-<td>17</td>
-<td>移动端难录入</td>
-<td>实际不用</td>
-<td>已测 390px 无横向溢出；表单单列</td>
-</tr>
-<tr>
-<td>18</td>
-<td>结论被当投资建议</td>
-<td>责任</td>
-<td>结论只决定是否继续抽样</td>
-</tr>
-<tr>
-<td>19</td>
-<td>链接域名被伪造</td>
-<td>钓鱼</td>
-<td>只收 goofish.com</td>
-</tr>
-<tr>
-<td>20</td>
-<td>和 HMI 学习无关的副业持续扩大</td>
-<td>主线偏航</td>
-<td>每月复盘一次，主线优先</td>
-</tr>
-</tbody>
-</table>
-<h2 id="s08">08 心智模型</h2>
-<ol>
-<li><strong>证据阶梯</strong>：信号分级，弱信号不能当强信号用。</li>
-<li><strong>幸存者偏差</strong>：搜索引擎收录的是热门页面，冷门成交看不到。</li>
-<li><strong>代理指标陷阱</strong>：想要人数是代理，不是目标。</li>
-<li><strong>基率</strong>：先问这个品类整体有多少在售，再看单条想要。</li>
-<li><strong>样本量与方差</strong>：8 条只够排除明显不行的。</li>
-<li><strong>中位数优于均值</strong>：二手价格有极端值。</li>
-<li><strong>离散度</strong>：价格太散说明不是同一个市场。</li>
-<li><strong>竞争即证据</strong>：多个卖家持续在售同类，说明有人赚到钱（推断）。</li>
-<li><strong>反事实</strong>：「已下架」可能是没卖掉。</li>
-<li><strong>最小可行验证</strong>：先手动，后工具。</li>
-<li><strong>可证伪</strong>：每个结论写清什么数据会推翻它。</li>
-<li><strong>机会成本</strong>：抽样时间换作品集时间。</li>
-<li><strong>边际成本</strong>：个人副业要看每单耗时。</li>
-<li><strong>规则即约束</strong>：平台规则是硬约束，不是障碍。</li>
-<li><strong>数据血缘</strong>：每个数字都要能回到来源。</li>
-<li><strong>古德哈特定律</strong>：盯着想要数，卖家就会刷想要。</li>
-<li><strong>先验更新</strong>：对话给先验，抽样给似然。</li>
-<li><strong>一页纸决策</strong>：汇总一屏看完。</li>
-<li><strong>逆向思维</strong>：先找「这个细分为什么做不成」。</li>
-<li><strong>飞轮</strong>：样本越多阈值越准，但只在真实试卖结果回流时成立。</li>
-</ol>
-<p>额外模型：<strong>信息架构里的「置信标签」</strong>——每个数字旁边写来源和级别。这和座舱里「告警分级 + 来源可追溯」的设计是同一个思路（推断），可以写进 HMI 作品集。</p>
-<h2 id="s09">09 5 轮去 AI 味</h2>
-<p>每轮修的都是做的过程中实际发现的问题，详见 <a href="iterations/ROUND_LOG.md">iterations/ROUND_LOG.md</a>。</p>
-<ul>
-<li>R1：S01 便携屏被算到证据第 5 级「状态标识」，把「已下架」当成了成交证据</li>
-<li>R2：虚构示例太少（每个细分 3–4 条），载入后全部显示「待抽样」，看不出判定规则的差别</li>
-<li>R3：手机上整页横向溢出到 406px</li>
-<li>R4：frictionless 校验示例表时报「path is not safe」，第一次的 t3 结果是假失败</li>
-<li>R5：虚构示例里 S01、S06 一条链接都没留，汇总却盖了「证据较充分」的章，和页面反复强调的「没有链接就无法回查」自相矛盾</li>
-</ul>
-<h2 id="verify">10 验证</h2>
-<table>
-<thead>
-<tr>
-<th>检查</th>
-<th>结果</th>
-<th>记录</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>t1 核心单元 + 页面端到端（本地 Chromium）</td>
-<td>34/34</td>
-<td>trials/t1_result.json</td>
-</tr>
-<tr>
-<td>t1 页面端到端（线上 GitHub Pages）</td>
-<td>34/34</td>
-<td>trials/t1_live_result.json</td>
-</tr>
-<tr>
-<td>t3 Top 3 实测</td>
-<td>datasette 实测通过 / 暗语词典 实测通过 / ai-goofish-monitor 实测受限；frictionless 附加实测通过</td>
-<td>trials/t3_*_result.json</td>
-</tr>
-<tr>
-<td>t5 页面检查（本地）：axe WCAG 2.1 AA 违规 0；390px 横向溢出 无（390）；脚本错误 0；对外请求 0</td>
-<td>通过</td>
-<td>trials/t5_result.json</td>
-</tr>
-<tr>
-<td>t5 页面检查（线上）：axe WCAG 2.1 AA 违规 0；390px 横向溢出 无（390）；脚本错误 0；对外请求 0</td>
-<td>通过</td>
-<td>trials/t5_live_result.json</td>
-</tr>
-<tr>
-<td>curl HEAD 全部文件</td>
-<td>57/57 返回 200</td>
-<td>trials/head_check.txt</td>
-</tr>
-</tbody>
-</table>
-<h2>需要你本人确认</h2>
-<ul>
-<li>对话里的 20 个细分和数字都没核验过，用之前请用验证台自己抽样。</li>
-<li>如果你决定去闲鱼抽样，请只在你自己的账号里手动查看，并自己确认符合闲鱼的用户协议。</li>
-<li>ai-goofish-monitor 和 goofish-cli 需要登录态自动访问闲鱼，本站没有运行；要不要用由你决定。</li>
-</ul>
-</article>
+
+<section class="tile tile-parchment" id="method" aria-labelledby="method-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="overline">方法全文</p>
+      <h2 id="method-h" tabindex="-1">这个判断<br class="br-d">是怎么推出来的。</h2>
+      <p class="lead">从「怎么用 AI」到「什么会推翻结论」，共七节。表格能画成图的都画了，完整原文在 <a href="report.md">report.md</a>。</p>
+    </div>
+
+    <div class="sub reveal" id="s02">
+      <div class="sub-head"><h3><span class="sub-k">02</span>年薪四档的 AI 思维<small>推断</small></h3><p>同一件事，差别在评估闭环和对抗检查有多硬。</p></div>
+      <ol class="tiers">
+        <li class="tier"><div class="tier-h"><span class="tier-k">30–80w</span><span class="tier-bar" style="--v:1"></span></div><dl><dt>怎么用 AI</dt><dd>让 AI 列出「闲鱼上好卖的东西」</dd><dt>评估闭环</dt><dd>看清单读起来顺不顺</dd><dt>对抗检查</dt><dd>无</dd><dt>目标函数</dt><dd>清单长度</dd></dl></li>
+        <li class="tier"><div class="tier-h"><span class="tier-k">100–300w</span><span class="tier-bar" style="--v:2"></span></div><dl><dt>怎么用 AI</dt><dd>给 AI 固定字段表，要求每条附链接；人工抽查</dd><dt>评估闭环</dt><dd>每周抽 5 条链接能否打开、价格是否对得上</dd><dt>对抗检查</dt><dd>问「这个想要人数是成交吗」</dd><dt>目标函数</dt><dd>有链接的条目占比</dd></dl></li>
+        <li class="tier"><div class="tier-h"><span class="tier-k">500w–千万</span><span class="tier-bar" style="--v:3"></span></div><dl><dt>怎么用 AI</dt><dd>把证据分级写成规则：AI 只能整理，结论由抽样数据算；每个细分记录「证据停在哪一级」</dd><dt>评估闭环</dt><dd>每个细分的判断在 2 周后回看：真的卖出去了吗，误判率多少</dd><dt>对抗检查</dt><dd>专门找反例：同细分「已下架」多、价格离散大、卖家单件偶发</dd><dt>目标函数</dt><dd>误判率 × 投入成本最小</dd></dl></li>
+        <li class="tier"><div class="tier-h"><span class="tier-k">上亿</span><span class="tier-bar" style="--v:4"></span></div><dl><dt>怎么用 AI</dt><dd>把「验证细分」做成可复制的流程和数据资产：不同城市、不同品类、不同时间的抽样可比较</dd><dt>评估闭环</dt><dd>用真实试卖结果回校阈值</dd><dt>对抗检查</dt><dd>平台规则、反爬、数据伪造（刷想要、假已售）都当作攻击面</dd><dt>目标函数</dt><dd>可复用的验证准确度</dd></dl></li>
+      </ol>
+      <p class="tiny">本站验证台落在第三档：AI（这里是那次对话）只负责整理线索，结论必须由抽样数据算出来。</p>
+    </div>
+
+    <div class="sub reveal" id="s04">
+      <div class="sub-head"><h3><span class="sub-k">04</span>第一性原理 7 问</h3><p>把「有市场」拆到不能再拆。</p></div>
+      <ol class="qa qa-7">
+        <li><span class="qa-k">1</span><h4>「有市场」最底层是什么？</h4><p>有人在某个价格上真的付了钱，而且不止一次。</p></li>
+        <li><span class="qa-k">2</span><h4>公开页面能看到「付钱」吗？</h4><p>基本看不到成交金额。能看到的最接近的是「卖掉了」标识和买家评价。</p></li>
+        <li><span class="qa-k">3</span><h4>想要人数代表什么？</h4><p>点了收藏或「想要」的人数。可能是潜在买家，也可能是同行在看价格。它和成交之间没有稳定换算。</p></li>
+        <li><span class="qa-k">4</span><h4>最小的可信样本是什么？</h4><p>同一细分、同一时段、同一成色档的若干条在售与已售记录。8 条是建议值，不是统计意义上的充分。</p></li>
+        <li><span class="qa-k">5</span><h4>我手里真正的约束是什么？</h4><p>不能自动抓、不能联系、个人时间有限。所以要能「一天记 10 条、10 分钟看结论」。</p></li>
+        <li><span class="qa-k">6</span><h4>对话最大的缺口是什么？</h4><p>证据链接没保存。没有链接，所有数字都无法回查。</p></li>
+        <li><span class="qa-k">7</span><h4>什么会让结论翻转？</h4><p>「卖掉了」是卖家自标的、评价是刷的、价格离散极大（说明不是一个市场）。工具把这些单列出来，不合成一个分数。</p></li>
+      </ol>
+      <div class="notice reveal"><b>结论行动。</b>先不相信清单，相信抽样。用验证台从 3 个细分开始，每个记满 8 条带链接的样本，第 5 天看汇总再决定是否继续。所有对话数字保留「未独立核验」标注，直到你自己的样本替代它们。</div>
+    </div>
+
+    <div class="sub reveal" id="s06">
+      <div class="sub-head"><h3><span class="sub-k">06</span>100 倍放大<small>只分析，不改代码</small></h3><p>现在是一个人、几十条样本。放大一百倍，先坏的是哪一块。</p></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="表格，内容较宽时可以横向滚动"><table class="tbl">
+        <thead><tr><th scope="col">放大的东西</th><th scope="col">1× 现在</th><th scope="col">100× 时会出什么问题</th><th scope="col">该怎么准备</th></tr></thead>
+        <tbody>
+          <tr><td>样本量</td><td>几十条，localStorage</td><td>几千条后浏览器存储上限约 5MB，表格渲染变慢</td><td>换 IndexedDB 或 SQLite（t3 已验证 sqlite-utils + Datasette 能直接吃导出的 CSV）</td></tr>
+          <tr><td>用户数</td><td>1 人</td><td>多人抽同一细分，样本重复</td><td>用商品链接里的 id 去重</td></tr>
+          <tr><td>细分数</td><td>20</td><td>2000 个细分，人工命名不一致</td><td>品类树 + 型号标准化（OpenRefine 式聚类）</td></tr>
+          <tr><td>时间跨度</td><td>一周</td><td>价格随季节和新品发布漂移</td><td>每条样本带记录日期，汇总按周切片</td></tr>
+          <tr><td>证据</td><td>链接</td><td>链接大量失效</td><td>证据快照（ArchiveBox 机制），人工保存</td></tr>
+          <tr><td>平台规则</td><td>手动查看</td><td>有人想自动化</td><td>明确不做自动抓取；规则变更时首页公告</td></tr>
+          <tr><td>数据伪造</td><td>不考虑</td><td>刷想要、假已售</td><td>价格离散度、卖家多件在售、评价文字作交叉检查</td></tr>
+          <tr><td>付费</td><td>无</td><td>有人为结论付费</td><td>结论只写「是否继续抽样」，不承诺收益</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sub reveal" id="s07">
+      <div class="sub-head"><h3><span class="sub-k">07</span>20 项风险<small>对照 HMI 主线</small></h3><p>用户主线是从游戏交互设计转向汽车 HMI / 智能座舱。这个站是副业验证工具，下面检查它和主线的冲突与可复用点。</p></div>
+      <div class="tbl-cols">
+        <div class="scroll" tabindex="0" role="region" aria-label="表格，内容较宽时可以横向滚动"><table class="tbl">
+          <thead><tr><th scope="col">#</th><th scope="col">风险</th><th scope="col">对 HMI 主线的影响</th><th scope="col">处理</th></tr></thead>
+          <tbody>
+<tr><td class="num">1</td><td>时间被抽样吃掉</td><td>挤占作品集时间</td><td>每天上限 30 分钟（建议值）</td></tr><tr><td class="num">2</td><td>闲鱼副业和求职形象不搭</td><td>面试官看到可能疑惑</td><td>作品集只展示「证据分级 + 表单设计」，不展示买卖</td></tr><tr><td class="num">3</td><td>触碰平台规则</td><td>账号风险</td><td>只手动查看，不自动化</td></tr><tr><td class="num">4</td><td>误把想要当成交</td><td>决策失误</td><td>工具里分开字段，已下架不计成交</td></tr><tr><td class="num">5</td><td>记录了他人隐私</td><td>法律与声誉</td><td>不录昵称和联系方式，表单拦截</td></tr><tr><td class="num">6</td><td>对话数据被当事实引用</td><td>误导</td><td>每条带来源标注</td></tr><tr><td class="num">7</td><td>示例数据被当真</td><td>误导</td><td>型号写「示例」，页面标虚构</td></tr><tr><td class="num">8</td><td>样本太少就下结论</td><td>误判</td><td>少于 8 条一律「待抽样」</td></tr><tr><td class="num">9</td><td>阈值拍脑袋</td><td>误判</td><td>标建议值、可调、2 周后回校</td></tr><tr><td class="num">10</td><td>只看显示器类</td><td>和 HMI 显示屏知识混淆</td><td>不混；但显示器参数知识对座舱屏有帮助（推断）</td></tr>
+          </tbody>
+        </table></div>
+        <div class="scroll" tabindex="0" role="region" aria-label="表格，内容较宽时可以横向滚动"><table class="tbl">
+          <thead><tr><th scope="col">#</th><th scope="col">风险</th><th scope="col">对 HMI 主线的影响</th><th scope="col">处理</th></tr></thead>
+          <tbody>
+<tr><td class="num">11</td><td>工具不维护</td><td>资产贬值</td><td>零依赖，静态站</td></tr><tr><td class="num">12</td><td>浏览器换了数据丢</td><td>白干</td><td>每次结束导出 CSV</td></tr><tr><td class="num">13</td><td>品类太散</td><td>精力分散</td><td>一次最多 3 个细分</td></tr><tr><td class="num">14</td><td>被认为是爬虫工具</td><td>声誉</td><td>首页写明不抓取</td></tr><tr><td class="num">15</td><td>交互设计能力没体现</td><td>作品集价值低</td><td>把「证据阶梯」作为信息设计案例写一页复盘（可复用到座舱告警分级）</td></tr><tr><td class="num">16</td><td>中文暗语词表含规避审核条目</td><td>合规</td><td>只用成色类 7 条</td></tr><tr><td class="num">17</td><td>移动端难录入</td><td>实际不用</td><td>已测 390px 无横向溢出；表单单列</td></tr><tr><td class="num">18</td><td>结论被当投资建议</td><td>责任</td><td>结论只决定是否继续抽样</td></tr><tr><td class="num">19</td><td>链接域名被伪造</td><td>钓鱼</td><td>只收 goofish.com</td></tr><tr><td class="num">20</td><td>和 HMI 学习无关的副业持续扩大</td><td>主线偏航</td><td>每月复盘一次，主线优先</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="sub reveal" id="s08">
+      <div class="sub-head"><h3><span class="sub-k">08</span>20 个心智模型</h3><p>每个一句话。前三条直接决定了工具长什么样。</p></div>
+      <ol class="models">
+        <li><b>证据阶梯</b><span>信号分级，弱信号不能当强信号用。</span></li>
+        <li><b>幸存者偏差</b><span>搜索引擎收录的是热门页面，冷门成交看不到。</span></li>
+        <li><b>代理指标陷阱</b><span>想要人数是代理，不是目标。</span></li>
+        <li><b>基率</b><span>先问这个品类整体有多少在售，再看单条想要。</span></li>
+        <li><b>样本量与方差</b><span>8 条只够排除明显不行的。</span></li>
+        <li><b>中位数优于均值</b><span>二手价格有极端值。</span></li>
+        <li><b>离散度</b><span>价格太散说明不是同一个市场。</span></li>
+        <li><b>竞争即证据</b><span>多个卖家持续在售同类，说明有人赚到钱（推断）。</span></li>
+        <li><b>反事实</b><span>「已下架」可能是没卖掉。</span></li>
+        <li><b>最小可行验证</b><span>先手动，后工具。</span></li>
+        <li><b>可证伪</b><span>每个结论写清什么数据会推翻它。</span></li>
+        <li><b>机会成本</b><span>抽样时间换作品集时间。</span></li>
+        <li><b>边际成本</b><span>个人副业要看每单耗时。</span></li>
+        <li><b>规则即约束</b><span>平台规则是硬约束，不是障碍。</span></li>
+        <li><b>数据血缘</b><span>每个数字都要能回到来源。</span></li>
+        <li><b>古德哈特定律</b><span>盯着想要数，卖家就会刷想要。</span></li>
+        <li><b>先验更新</b><span>对话给先验，抽样给似然。</span></li>
+        <li><b>一页纸决策</b><span>汇总一屏看完。</span></li>
+        <li><b>逆向思维</b><span>先找「这个细分为什么做不成」。</span></li>
+        <li><b>飞轮</b><span>样本越多阈值越准，但只在真实试卖结果回流时成立。</span></li>
+      </ol>
+      <p class="tiny">额外一个：<b>信息架构里的「置信标签」</b>——每个数字旁边写来源和级别。这和座舱里「告警分级 + 来源可追溯」的设计是同一个思路（推断），可以写进 HMI 作品集。相关条目：<a href="https://en.wikipedia.org/wiki/Survivorship_bias" target="_blank" rel="noopener noreferrer">幸存者偏差</a>、<a href="https://en.wikipedia.org/wiki/Goodhart%27s_law" target="_blank" rel="noopener noreferrer">古德哈特定律</a>（Wikipedia）。</p>
+    </div>
+
+    <div class="sub reveal" id="s09">
+      <div class="sub-head"><h3><span class="sub-k">09</span>六轮去 AI 味</h3><p>每轮修的都是做的过程中实际发现的问题。完整记录在 <a href="iterations/ROUND_LOG.md">iterations/ROUND_LOG.md</a>。</p></div>
+      <ol class="rounds">
+        <li><span class="round-k">R1</span><b>把「已下架」当成了成交</b><span>S01 便携屏被算到 L5。逐条核对后去掉 status 信号，S01 从 L5 降到 L3。</span></li>
+        <li><span class="round-k">R2</span><b>虚构示例看不出规则差别</b><span>每个细分只有 3–4 条，载入后全是「待抽样」。扩到 25 条，让三个细分落在不同结论。</span></li>
+        <li><span class="round-k">R3</span><b>手机上横向溢出到 406px</b><span>表格里给读屏用的隐藏文字跑出了滚动框。滚动框加 position:relative，回到 390。</span></li>
+        <li><span class="round-k">R4</span><b>一次假失败</b><span>frictionless 报「path is not safe」，是路径问题不是数据问题。先复制到当前目录再校验，25 行 0 错误。</span></li>
+        <li><span class="round-k">R5</span><b>没有链接却盖了「证据较充分」</b><span>S01、S06 一条链接都没留，汇总却过了线。判定加第四道门槛：留链接占比 ≥ 80%。</span></li>
+        <li class="is-new"><span class="round-k">R6</span><b>整站的 AI 味</b><span>快递面单拟物、3 张 AI 生成插图、13 列表格、12,971px 长的文字墙。换成 Apple 发布会「便当格」，插图换成数据图，表格拆成能扫读的卡片。</span></li>
+      </ol>
+      <details class="more"><summary>展开这一轮改了什么、怎么发现的</summary><div class="more-body">
+        <p><b>问题：</b>整站是「快递面单」拟物风：2px 黑边框、黄色胶带导航、条码、红章，加上 3 张 AI 生成插图（344KB 内嵌 base64）。信息密度最高的部分（20 个细分、18 个仓库）全是文字和 13 列表格，没法一眼看。</p>
+        <p><b>怎么发现：</b>1440px 全页截图高 12,971px；首屏之后连续几屏都是带黑框的白卡片；插图和「证据」主题没有关系，只是装饰。</p>
+        <p><b>怎么改：</b>换成 Apple 发布会「便当格」：纯黑首屏，白、米白、黑色块交替；卡片去阴影只留 1px 发丝线；单一交互蓝。撤下 3 张 AI 插图和 img-data.js。新增证据阶梯楼梯图、共享对数价格条、阈值圆环。仓库表拆成带评分条的列表。新增闲鱼生态 14 个仓库、全球参照 6 条、设计系统前 50。</p>
+        <p><b>怎么验证：</b>t5 axe 0 违规、390px 无横向溢出；t6 检查全部文字对比度不低于 4.5、过渡里没有会重排的属性、开启「减少动态效果」后无动画；外链逐条打开。</p>
+      </div></details>
+    </div>
+
+    <div class="sub reveal" id="s05">
+      <div class="sub-head"><h3><span class="sub-k">05</span>网站与工具</h3><p>零依赖静态站，文件各管一件事。</p></div>
+      <ul class="files">
+        <li><span class="mono">lib/niche-core.js</span><span>核心：证据阶梯、阈值、校验、汇总，浏览器和 Node 通用</span></li>
+        <li><span class="mono">app.js</span><span>页面：看板、汇总、清单、阶梯图、进场动效</span></li>
+        <li><span class="mono">data/segments.js</span><span>20 个细分，全部转录自对话并带来源标注</span></li>
+        <li><span class="mono">data/condition-slang.js</span><span>成色暗语 7 条，摘自 awesome-chinese-secondhand-slang（MIT），只用于提示买家验货</span></li>
+        <li><span class="mono">data/repos.js</span><span>GitHub 仓库元数据快照，由 trials/fetch_repos.sh 生成</span></li>
+        <li><span class="mono">data/design-systems.js</span><span>设计系统前 50，由 trials/fetch_design_systems.sh 生成</span></li>
+        <li><span class="mono">samples/demo-samples.csv</span><span>25 条虚构示例，型号写成「示例A/B/C」，不代表真实市场</span></li>
+        <li><span class="mono">trials/</span><span>回归测试与数据抓取脚本</span></li>
+      </ul>
+      <p class="tiny">视觉风格：Apple 发布会「便当格」——纯黑首屏，白、米白、黑色块交替，卡片只有 1px 发丝线，单一交互蓝。设计令牌取自 GitHub 上的头部设计系统，逐项列在「设计参照」。</p>
+    </div>
+  </div>
+</section>
+
+<section class="tile tile-white" id="verify" aria-labelledby="verify-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="overline">10 验证</p>
+      <h2 id="verify-h" tabindex="-1">改完之后，<br class="br-d">跑一遍再上线。</h2>
+      <p class="lead">结果文件都在 <a href="trials/">trials/</a> 目录里，下面是最近一次运行的数字。</p>
+    </div>
+    <div class="bento verify-bento reveal" id="verify-bento">
+      <div class="bento-tile"><p class="tile-kicker">t1 本地</p><p class="tile-num num">59/59</p><p class="tile-label">条断言通过</p><p class="tile-foot">核心单元 + 页面端到端，本地 Chromium</p></div>
+      <div class="bento-tile"><p class="tile-kicker">t1 线上</p><p class="tile-num num">59/59</p><p class="tile-label">条断言通过</p><p class="tile-foot">部署到 GitHub Pages 后复跑</p></div>
+      <div class="bento-tile"><p class="tile-kicker">axe 无障碍</p><p class="tile-num num">0</p><p class="tile-label">处违规</p><p class="tile-foot">桌面 + 手机，WCAG 2.1 / 2.2 AA</p></div>
+      <div class="bento-tile"><p class="tile-kicker">外链实测</p><p class="tile-num num">97</p><p class="tile-label">条可达</p><p class="tile-foot">逐条打开；GitHub 链接用 gh 接口核对</p></div>
+    </div>
+    <div class="scroll reveal" tabindex="0" role="region" aria-label="表格，内容较宽时可以横向滚动"><table class="tbl" id="verify-table">
+      <thead><tr><th scope="col">检查</th><th scope="col">结果</th><th scope="col">记录</th></tr></thead>
+      <tbody>
+        <tr><td>t1 核心单元 + 页面端到端（本地 Chromium）</td><td id="v-t1">59/59 通过</td><td><a href="trials/t1_result.json">trials/t1_result.json</a></td></tr>
+        <tr><td>t1 页面端到端（线上 GitHub Pages）</td><td id="v-t1l">部署后复跑</td><td><a href="trials/t1_live_result.json">trials/t1_live_result.json</a></td></tr>
+        <tr><td>t3 Top 3 实测</td><td>datasette 实测通过 / 暗语词典 实测通过 / ai-goofish-monitor 实测受限；frictionless 附加实测通过</td><td><a href="trials/t3_datasette_result.json">trials/t3_*_result.json</a></td></tr>
+        <tr><td>t5 页面检查（本地）：axe WCAG 2.1 / 2.2 AA 违规、8 个宽度横向溢出、脚本错误、对外请求</td><td id="v-t5">通过：axe 违规 0；8 个宽度无横向溢出；脚本错误 0；对外请求 0</td><td><a href="trials/t5_result.json">trials/t5_result.json</a></td></tr>
+        <tr><td>t5 页面检查（线上）</td><td id="v-t5l">部署后复跑</td><td><a href="trials/t5_live_result.json">trials/t5_live_result.json</a></td></tr>
+        <tr><td>t6 设计检查（本地）：文字对比度、动效属性、减少动态效果、触控目标、外链可达</td><td id="v-t6">9/9 通过：对比度 1842 处最低 4.59；触控目标 79 个；外链 97 条可达</td><td><a href="trials/t6_result.json">trials/t6_result.json</a></td></tr>
+        <tr><td>curl HEAD 全部文件</td><td id="v-head">部署后复跑</td><td><a href="trials/head_check.txt">trials/head_check.txt</a></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="tile tile-parchment" id="confirm" aria-labelledby="confirm-h">
+  <div class="wrap wrap-narrow">
+    <h2 id="confirm-h" class="reveal">需要你本人确认</h2>
+    <ul class="checks reveal">
+      <li>对话里的 20 个细分和数字都没核验过，用之前请用验证台自己抽样。</li>
+      <li>如果你决定去闲鱼抽样，请只在你自己的账号里手动查看，并自己确认符合闲鱼的用户协议。</li>
+      <li>ai-goofish-monitor 和 goofish-cli 需要登录态自动访问闲鱼，本站没有运行；要不要用由你决定。</li>
+    </ul>
+  </div>
+</section>
+
 </main>
-<footer class="foot"><p>代码 MIT 许可。成色暗语子集摘自 Domainsun/awesome-chinese-secondhand-slang（MIT）。示例样本为虚构数据。<a href="report.md">report.md</a> · <a href="iterations/ROUND_LOG.md">ROUND_LOG</a> · <a href="https://github.com/wulinjun007/chat-17-xianyu-niche-validator">GitHub</a></p></footer>
-<script src="assets/img-data.js"></script>
-<script>document.querySelectorAll('img[data-img]').forEach(function(i){var s=window.IMG&&window.IMG[i.dataset.img];if(s)i.src=s;});</script>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-links"><a href="report.md">完整报告</a><a href="iterations/ROUND_LOG.md">去 AI 味记录</a><a href="trials/">测试记录</a><a href="https://github.com/wulinjun007/chat-17-xianyu-niche-validator" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+    <p class="foot-legal">代码 MIT 许可。成色暗语子集摘自 Domainsun/awesome-chinese-secondhand-slang（MIT）。示例样本为虚构数据。页面不加载任何第三方脚本、字体或图片。</p>
+  </div>
+</footer>
+
 <script src="data/segments.js"></script>
 <script src="data/condition-slang.js"></script>
+<script src="data/repos.js"></script>
+<script src="data/design-systems.js"></script>
 <script src="lib/niche-core.js"></script>
 <script src="app.js"></script>
 </body>

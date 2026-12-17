@@ -1,15 +1,22 @@
-// t1：核心单元断言 + 页面端到端（Chromium）。用法：BASE=... OUT=... node t1_app.mjs
+// t1：核心单元断言 + 页面端到端（Chromium）。用法：BASE=... OUT=... CHROME=... node t1_app.mjs
 import { chromium } from 'playwright-core';
 import fs from 'fs';
+import vm from 'vm';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const N = require('../lib/niche-core.js'); const SEG = require('../data/segments.js'); const SL = require('../data/condition-slang.js');
+const win = f => { const c = { window: {} }; vm.createContext(c); vm.runInContext(fs.readFileSync(new URL(f, import.meta.url), 'utf8'), c); return c.window; };
+const REPOS = win('../data/repos.js').REPOS, DS = win('../data/design-systems.js').DESIGN_SYSTEMS;
 const R = []; const ok = (name, cond, info) => R.push({ name, pass: !!cond, info: info ?? null });
+
+/* ---------- 核心单元 ---------- */
 ok('20 个细分、编号不重复、全部带来源标注', SEG.length === 20 && new Set(SEG.map(s => s.id)).size === 20 && SEG.every(s => s.src === '来源：用户 Grok 对话，未独立核验'));
 ok('每个细分可打开链接数都是 0（对话未保存完整网址）', SEG.every(s => s.links === 0));
 ok('证据阶梯 7 级且顺序为 挂牌价→…→真实成交金额', N.LADDER.length === 7 && N.LADDER[0].cn === '挂牌价' && N.LADDER[6].cn === '真实成交金额');
 ok('S20 没给价格，证据级别为 0', N.chatLevel(SEG.find(s => s.id === 'S20')) === 0);
 ok('S02 有「卖掉了」标识，级别到 L5 状态标识', N.chatLevel(SEG.find(s => s.id === 'S02')) === 5);
+const dist = [0, 0, 0, 0, 0, 0, 0, 0]; SEG.forEach(s => dist[N.chatLevel(s)]++);
+ok('证据分布 L0–L7 = 1 / 2 / 9 / 5 / 0 / 3 / 0 / 0，没有一个到 L6 或 L7', dist.join('/') === '1/2/9/5/0/3/0/0', dist.join('/'));
 ok('拦截手机号', N.privacyCheck('联系 13812345678') === '疑似手机号');
 ok('拦截微信号', N.privacyCheck('vx：abc_12345') === '疑似微信号');
 ok('拦截 QQ 号', N.privacyCheck('QQ 123456') === '疑似 QQ 号');
@@ -27,43 +34,99 @@ ok('阈值可调：最少样本 30 时全部变「待抽样」', ['S01', 'S06', 
 ok('缺链接会写进理由', s1.why.some(w => w.includes('没留链接')));
 ok('CSV 导出再导入往返一致（含逗号和引号）', (() => { const x = [{ segment: 'S01', model: 'A,"B"', condition: '9新', list_price: '10', wants: '', status: '在售', days_listed: '', region: '', delivery: '快递', reviews: '', multi_listing: '否', link: '' }]; const y = N.parseCSV(N.toCSV(x)); return y.length === 1 && y[0].model === 'A,"B"'; })());
 ok('成色暗语识别（买包烟成色）', N.slangHits('99新 买包烟成色 自用', SL).length >= 1);
+
+/* ---------- 页面端到端 ---------- */
 const BASE = process.env.BASE; const br = await chromium.launch({ executablePath: process.env.CHROME });
 const ctx = await br.newContext({ acceptDownloads: true, viewport: { width: 1280, height: 900 } });
 const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e)));
 await p.goto(BASE, { waitUntil: 'load' });
 await p.evaluate(() => localStorage.clear()); await p.reload({ waitUntil: 'load' });
-ok('看板渲染 20 个细分', (await p.$$('.parcel')).length === 20);
-await p.selectOption('#f-cat', '显示器');
-ok('品类筛选「显示器」剩 5 个', (await p.$$('.parcel')).length === 5);
-await p.selectOption('#f-cat', '');
+const txt = async s => (await p.textContent(s)).trim();
+const n = async s => (await p.$$(s)).length;
+const shown = s => p.$$eval(s, els => els.filter(e => e.getClientRects().length > 0).length);
+
+const counted = await p.waitForFunction(() => document.querySelector('[data-count="20"]').textContent === '20' && document.querySelector('[data-count="5"]').textContent === '5', null, { timeout: 4000 }).then(() => true, () => false);
+ok('首屏大数字计数结束为 20 和 5（进场动画 900ms 后）', counted && (await txt('[data-count="5"]')) === '5');
+ok('首屏小数字：停在 L2 的 9 个、到 L5 的 3 个、到 L6–L7 的 0 个', (await txt('[data-lv-count="2"]')) === '9' && (await txt('.mini [data-lv-count="5"]')) === '3' && (await txt('[data-lv-sum]')) === '0');
+ok('阶梯图 7 级，数字与核心计算一致', (await n('#stairs .step')) === 7 && (await p.$$eval('#stairs .step-count', els => els.map(e => +e.textContent))).join('/') === '2/9/5/0/3/0/0');
+ok('看板渲染 20 个细分', (await n('.parcel')) === 20);
+ok('每个细分卡片都有 7 格证据条；19 个有价格条，S20 没有', (await n('.parcel .meter')) === 20 && (await p.$$eval('.parcel .meter', els => els.every(e => e.querySelectorAll('i').length === 7))) && (await n('.parcel .range:not(.is-missing)')) === 19 && (await n('.parcel[data-id="S20"] .range.is-missing')) === 1);
+await p.click('#cat-chips [data-cat="显示器"]');
+ok('品类筛选「显示器」剩 5 个，chip 状态为按下', (await n('.parcel')) === 5 && (await p.getAttribute('#cat-chips [data-cat="显示器"]', 'aria-pressed')) === 'true');
+await p.click('#cat-chips [data-cat=""]');
+ok('点回「全部」恢复 20 个', (await n('.parcel')) === 20);
+await p.selectOption('#f-sort', 'lo');
+ok('按最低挂牌价排序后第一个是 S06（¥18）', (await p.getAttribute('.parcel', 'data-id')) === 'S06');
+await p.selectOption('#f-sort', 'id');
+await p.click('#stairs .step-btn[data-level="5"]');
+ok('点阶梯 L5 后看板只剩 S02、S04、S08，并出现筛选提示', (await p.$$eval('.parcel', els => els.map(e => e.dataset.id).join(','))) === 'S02,S04,S08' && !(await p.getAttribute('#lv-filter', 'hidden')));
+await p.click('#lv-clear');
+ok('清除阶梯筛选后恢复 20 个', (await n('.parcel')) === 20);
 await p.click('.parcel[data-id="S06"] .pick');
 ok('点「抽样这个」带入细分', (await p.inputValue('#i-seg')) === 'S06');
 await p.fill('#i-model', '单耳补配 vx: abc_12345');
 await p.fill('input[name=list_price]', '25');
 await p.click('button.b-main');
-ok('表单拦下疑似微信号', (await p.textContent('#form-err')).includes('微信') && (await p.$$('#ledger tbody tr')).length === 0);
+ok('表单拦下疑似微信号', ((await txt('#form-err')).includes('微信')) && (await n('#ledger tbody tr')) === 0);
 await p.fill('#i-model', '右耳补配 买包烟成色');
-ok('标题暗语提示出现', (await p.textContent('#slang-warn')).includes('买包烟成色'));
+ok('标题暗语提示出现', (await txt('#slang-warn')).includes('买包烟成色'));
 await p.fill('input[name=wants]', '300'); await p.fill('input[name=link]', 'https://www.goofish.com/item?id=123');
 await p.click('button.b-main');
-ok('合格样本保存 1 条并出现汇总', (await p.$$('#ledger tbody tr')).length === 1 && (await p.$$('.sum')).length === 1);
+ok('合格样本保存 1 条并出现汇总，表单旁有确认提示', (await n('#ledger tbody tr')) === 1 && (await n('.sum')) === 1 && (await txt('#form-ok')).includes('已保存 1 条'));
 await p.click('#b-demo'); await p.waitForFunction(() => document.querySelectorAll('#ledger tbody tr').length === 26);
-ok('载入虚构示例后 26 条、3 个汇总', (await p.$$('.sum')).length === 3);
-ok('S09 汇总盖「弱信号」章', (await p.textContent('.sum[data-seg="S09"] .stamp')).trim() === '弱信号');
+ok('载入虚构示例后 26 条、3 个汇总', (await n('.sum')) === 3);
+ok('S09 汇总盖「弱信号」章', (await txt('.sum[data-seg="S09"] .stamp')) === '弱信号');
+const gates6 = await p.$$eval('.sum[data-seg="S06"] .gate', els => els.map(e => e.classList.contains('is-pass')));
+ok('S06 四道门槛：前三道过、留链接没过', gates6.join('/') === 'true/true/true/false', gates6.join('/'));
+await p.waitForTimeout(900);
+const rings = await p.$$eval('#summary .ring-val', els => els.map(e => Math.abs(parseFloat(e.style.strokeDashoffset) - parseFloat(e.dataset.off)) < 0.05));
+ok('阈值圆环动画结束位置与数值一致（3 × 4 个）', rings.length === 12 && rings.every(Boolean));
+ok('S09「弱信号」四道门槛全部没过', (await p.$$eval('.sum[data-seg="S09"] .gate', els => els.every(e => e.classList.contains('is-fail')))));
+ok('每个汇总都有价格散点带，S01 有 9 个点', (await n('.sum .strip')) === 3 && (await n('.sum[data-seg="S01"] .strip-dot')) === 9);
 await p.click('.th summary'); await p.fill('#th-minN', '30');
-ok('改阈值后汇总即时变「待抽样」', (await p.textContent('.sum[data-seg="S09"] .stamp')).trim() === '待抽样');
+ok('改阈值后汇总即时变「待抽样」', (await txt('.sum[data-seg="S09"] .stamp')) === '待抽样');
+ok('待抽样时四道门槛显示为灰色', (await p.$$eval('.sum[data-seg="S09"] .gate', els => els.every(e => e.classList.contains('is-idle')))));
+await p.click('#b-demo');
+const dup = await p.waitForFunction(() => document.querySelector('#io-msg').textContent.includes('虚构示例：导入 0 条'), null, { timeout: 4000 }).then(() => true, () => false);
+ok('重复载入虚构示例不会翻倍（按链接或 细分|型号|价格 去重）', dup && (await n('#ledger tbody tr')) === 26, await txt('#io-msg'));
 await p.reload({ waitUntil: 'load' });
-ok('刷新后样本仍在（localStorage）', (await p.$$('#ledger tbody tr')).length === 26);
+ok('刷新后样本仍在（localStorage）', (await n('#ledger tbody tr')) === 26);
 const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#b-csv')]);
 const csvText = fs.readFileSync(await dl.path(), 'utf8');
 ok('导出 CSV 含表头和 26 行', csvText.split('\n').filter(Boolean).length === 27 && csvText.includes('list_price'));
 const [dj] = await Promise.all([p.waitForEvent('download'), p.click('#b-json')]);
 const js = JSON.parse(fs.readFileSync(await dj.path(), 'utf8'));
-ok('导出 JSON 含阈值和 3 个汇总', js.summary.length === 3 && js.thresholds.minN === 8);
+ok('导出 JSON 含阈值和 3 个汇总（刷新后阈值回到默认 8）', js.summary.length === 3 && js.thresholds.minN === 8);
 await p.click('.del');
-ok('删除一条后 25 条', (await p.$$('#ledger tbody tr')).length === 25);
+ok('删除一条后 25 条', (await n('#ledger tbody tr')) === 25);
+
+/* ---------- 仓库与设计系统清单 ---------- */
+ok('可借机制 18 个、闲鱼生态 14 个、全球同类 2 个都渲染', (await n('#mech-list .repo')) === 18 && (await n('#xy-list .repo')) === 14 && (await n('#global-list .repo')) === 2, [REPOS.mech.length, REPOS.xy.length]);
+ok('长列表默认只显示前 8 个，其余 10 + 6 个折叠', (await n('#mech-list .repo.is-more')) === 10 && (await n('#xy-list .repo.is-more')) === 6 && (await shown('#mech-list .repo')) === 8 && (await shown('#xy-list .repo')) === 8);
+await p.click('#mech-list + .expand button');
+ok('点「展开」后 18 个全部可见，按钮状态同步', (await shown('#mech-list .repo')) === 18 && (await p.getAttribute('#mech-list + .expand button', 'aria-expanded')) === 'true' && (await txt('#mech-list + .expand button')).includes('收起'));
+await p.click('#mech-list + .expand button');
+ok('再点一次收回到 8 个', (await shown('#mech-list .repo')) === 8);
+const starsSorted = await p.$$eval('#xy-list .repo-meta', els => els.map(e => parseInt(e.textContent.match(/([\d,]+)/)[1].replace(/,/g, ''), 10)));
+ok('闲鱼生态按星标从高到低排列', starsSorted.every((v, i) => i === 0 || starsSorted[i - 1] >= v), starsSorted.join(','));
+ok('闲鱼生态 14 个全部标了「未运行」', (await p.$$eval('#xy-list .rel', els => els.length === 14 && els.every(e => e.textContent.includes('未运行')))));
+ok('设计系统清单 50 条、按星标降序', (await n('#ds-list .ds')) === 50 && DS.length === 50 && DS.every((d, i) => i === 0 || DS[i - 1].stars >= d.stars));
+await p.click('#ds-chips [data-kind="设计系统"]');
+ok('设计系统清单按类别筛选生效', (await n('#ds-list .ds:not(.is-hidden)')) === DS.filter(d => d.kind === '设计系统').length);
+await p.click('#ds-chips [data-kind=""]');
 ok('页面脚本无错误', errs.length === 0, errs);
+
+/* ---------- 减少动态效果 ---------- */
+const ctx2 = await br.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 900 } });
+const q = await ctx2.newPage(); await q.goto(BASE, { waitUntil: 'load' });
+const rm = await q.evaluate(() => { const el = document.querySelector('.hero-bento .reveal'), cs = getComputedStyle(el); return { count: document.querySelector('[data-count="20"]').textContent, opacity: cs.opacity, transform: cs.transform, dur: cs.transitionDuration }; });
+ok('开启「减少动态效果」：大数字直接显示终值、无位移、过渡时长归零', rm.count === '20' && rm.opacity === '1' && rm.transform === 'none' && parseFloat(rm.dur) < 0.001, rm);
+await q.click('#b-demo'); await q.waitForFunction(() => document.querySelectorAll('.sum').length === 3);
+const rmRing = await q.$$eval('#summary .ring-val', els => els.map(e => Math.abs(parseFloat(e.getAttribute('stroke-dashoffset')) - parseFloat(e.dataset.off)) < 0.05));
+ok('开启「减少动态效果」：圆环直接画满', rmRing.length === 12 && rmRing.every(Boolean));
+await ctx2.close();
 await br.close();
+
 const passed = R.filter(r => r.pass).length;
 fs.writeFileSync(process.env.OUT || 't1_result.json', JSON.stringify({ at: new Date().toISOString(), base: BASE, passed, total: R.length, results: R }, null, 2));
 console.log(passed + '/' + R.length); R.filter(r => !r.pass).forEach(r => console.log('FAIL', r.name, JSON.stringify(r.info)));

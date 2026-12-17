@@ -1,0 +1,68 @@
+# owner/repo|类别    候选池：设计系统、组件库 / UI 框架、令牌与图标、动效。按星标取前 50。
+# —— 组件库 / UI 框架
+shadcn-ui/ui|组件库
+mui/material-ui|组件库
+ant-design/ant-design|组件库
+tailwindlabs/tailwindcss|CSS 框架
+twbs/bootstrap|CSS 框架
+ElemeFE/element|组件库
+ionic-team/ionic-framework|组件库
+Semantic-Org/Semantic-UI|CSS 框架
+jgthms/bulma|CSS 框架
+saadeghi/daisyui|CSS 框架
+vuetifyjs/vuetify|组件库
+chakra-ui/chakra-ui|组件库
+mantinedev/mantine|组件库
+heroui-inc/heroui|组件库
+layui/layui|组件库
+element-plus/element-plus|组件库
+react-native-elements/react-native-elements|组件库
+youzan/vant|组件库
+iview/iview|组件库
+adobe/react-spectrum|组件库
+tusen-ai/naive-ui|组件库
+callstack/react-native-paper|组件库
+tamagui/tamagui|组件库
+Semantic-Org/Semantic-UI-React|组件库
+primer/css|设计系统
+tailwindlabs/headlessui|组件库
+ant-design/ant-design-mobile|组件库
+mui/base-ui|组件库
+material-components/material-web|组件库
+akveo/react-native-ui-kitten|组件库
+unovue/shadcn-vue|组件库
+DouyinFE/semi-design|设计系统
+MudBlazor/MudBlazor|组件库
+carbon-design-system/carbon|设计系统
+microsoft/fast|设计系统
+themesberg/flowbite|组件库
+uber/baseweb|设计系统
+radix-ui/themes|组件库
+rsuite/rsuite|组件库
+nativewind/nativewind|组件库
+arco-design/arco-design|设计系统
+gluestack/gluestack-ui|组件库
+alibaba-fusion/next|组件库
+microsoft/fluentui|设计系统
+Shopify/polaris-react-archive|设计系统
+salesforce-ux/design-system|设计系统
+kiwicom/orbit|设计系统
+radix-ui/primitives|组件库
+segmentio/evergreen|组件库
+wix/react-native-ui-lib|组件库
+Tencent/tdesign-vue|设计系统
+GeekyAnts/NativeBase|组件库
+ElemeFE/mint-ui|组件库
+tabler/tabler|组件库
+react-bootstrap/react-bootstrap|组件库
+shadcn-ui/taxonomy|模板
+# —— 令牌与图标
+lucide-icons/lucide|图标
+radix-ui/colors|颜色令牌
+microsoft/fluentui-system-icons|图标
+# —— 动效
+motiondivision/motion|动效
+airbnb/lottie-web|动效
+greensock/GSAP|动效
+formkit/auto-animate|动效
+DavidHDev/react-bits|动效组件

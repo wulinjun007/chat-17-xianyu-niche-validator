@@ -1,0 +1,51 @@
+rank	kind	name	stars	license	pushed	archived	description	url
+1	CSS 框架	twbs/bootstrap	175211	MIT	2026-12-17	false	The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the w	https://github.com/twbs/bootstrap
+2	组件库	shadcn-ui/ui	130870	MIT	2026-12-16	false	Composable, accessible components with thoughtful defaults. Build your own component library with code you can	https://github.com/shadcn-ui/ui
+3	组件库	ant-design/ant-design	100628	MIT	2026-12-17	false	An enterprise-class UI design language and React UI library	https://github.com/ant-design/ant-design
+4	组件库	mui/material-ui	99500	MIT	2026-12-17	false	Material UI: Comprehensive React component library that implements Google's Material Design. Free forever.	https://github.com/mui/material-ui
+5	CSS 框架	tailwindlabs/tailwindcss	99215	MIT	2026-12-09	false	A utility-first CSS framework for rapid UI development.	https://github.com/tailwindlabs/tailwindcss
+6	动效组件	DavidHDev/react-bits	54434	见仓库	2026-12-17	false	The largest open-source library of animated, interactive, and customizable React & Next.js components for buil	https://github.com/DavidHDev/react-bits
+7	组件库	ElemeFE/element	53941	MIT	2024-08-20	false	A Vue.js 2.0 UI Toolkit for Web	https://github.com/ElemeFE/element
+8	组件库	ionic-team/ionic-framework	52818	MIT	2026-12-17	false	A powerful cross-platform UI toolkit for building native-quality iOS, Android, and Progressive Web Apps with H	https://github.com/ionic-team/ionic-framework
+9	CSS 框架	Semantic-Org/Semantic-UI	50974	MIT	2024-11-27	false	Semantic is a UI component framework based around useful principles from natural language.	https://github.com/Semantic-Org/Semantic-UI
+10	CSS 框架	jgthms/bulma	50014	MIT	2026-11-24	false	Modern CSS framework based on Flexbox	https://github.com/jgthms/bulma
+11	CSS 框架	saadeghi/daisyui	43212	MIT	2026-12-10	false	🌼 🌼 🌼 🌼 🌼  The most popular, free and open-source Tailwind CSS component library	https://github.com/saadeghi/daisyui
+12	组件库	tabler/tabler	42268	MIT	2026-12-17	false	Free and open source admin dashboard UI kit built on Bootstrap: 100+ pages, 6,500+ icons, dark mode, RTL.	https://github.com/tabler/tabler
+13	组件库	vuetifyjs/vuetify	41058	见仓库	2026-12-17	false	🐉 Vue Component Framework	https://github.com/vuetifyjs/vuetify
+14	组件库	chakra-ui/chakra-ui	40806	MIT	2026-12-17	false	Chakra UI is a component system for building SaaS products with speed ⚡️	https://github.com/chakra-ui/chakra-ui
+15	动效	motiondivision/motion	36842	MIT	2026-12-15	false	A modern animation library for React and JavaScript	https://github.com/motiondivision/motion
+16	动效	airbnb/lottie-web	33110	MIT	2025-09-01	false	Render After Effects animations natively on Web, Android and iOS, and React Native. http://airbnb.io/lottie/	https://github.com/airbnb/lottie-web
+17	动效	greensock/GSAP	32440	none	2026-11-04	false	GSAP (GreenSock Animation Platform): high-performance JavaScript animation for anything JavaScript can touch. 	https://github.com/greensock/GSAP
+18	组件库	mantinedev/mantine	32123	MIT	2026-12-15	false	A fully featured React components library	https://github.com/mantinedev/mantine
+19	组件库	heroui-inc/heroui	31449	Apache-2.0	2026-12-17	false	🚀 Beautiful, fast and modern React UI library. (Previously NextUI)	https://github.com/heroui-inc/heroui
+20	组件库	layui/layui	30601	MIT	2026-12-17	false	一套遵循浏览器原生态开发模式的 Web UI 组件库。	https://github.com/layui/layui
+21	组件库	tailwindlabs/headlessui	28864	MIT	2026-04-13	false	Completely unstyled, fully accessible UI components, designed to integrate beautifully with Tailwind CSS.	https://github.com/tailwindlabs/headlessui
+22	组件库	element-plus/element-plus	27903	MIT	2026-12-15	false	🎉 A Vue.js 3 UI Library made by Element team	https://github.com/element-plus/element-plus
+23	图标	lucide-icons/lucide	26577	见仓库	2026-12-17	false	Beautiful & consistent icon toolkit made by the community. Lucide is an open-source icon library that provides	https://github.com/lucide-icons/lucide
+24	组件库	react-native-elements/react-native-elements	25872	MIT	2026-05-21	false	Cross-Platform React Native UI Toolkit	https://github.com/react-native-elements/react-native-elements
+25	组件库	youzan/vant	24432	MIT	2026-12-17	false	A lightweight, customizable Vue UI library for mobile web apps.	https://github.com/youzan/vant
+26	组件库	iview/iview	23728	见仓库	2024-01-15	false	A high quality UI Toolkit built on Vue.js 2.0	https://github.com/iview/iview
+27	组件库	react-bootstrap/react-bootstrap	22614	MIT	2026-12-15	false	Bootstrap components built with React	https://github.com/react-bootstrap/react-bootstrap
+28	设计系统	microsoft/fluentui	20474	见仓库	2026-12-17	false	Fluent UI web represents a collection of utilities, React components, and web components for building web appl	https://github.com/microsoft/fluentui
+29	组件库	GeekyAnts/NativeBase	20360	MIT	2026-01-31	false	Mobile-first, accessible components for React Native & Web to build consistent UI across Android, iOS and Web.	https://github.com/GeekyAnts/NativeBase
+30	组件库	radix-ui/primitives	19829	MIT	2026-12-17	false	Radix Primitives is an open-source UI component library for building high-quality, accessible design systems a	https://github.com/radix-ui/primitives
+31	模板	shadcn-ui/taxonomy	19286	MIT	2026-04-20	false	An open source application built using the new router, server components and everything new in Next.js 13.	https://github.com/shadcn-ui/taxonomy
+32	组件库	tusen-ai/naive-ui	18644	MIT	2026-11-14	false	A Vue 3 Component Library. Fairly Complete. Theme Customizable. Uses TypeScript. Fast.	https://github.com/tusen-ai/naive-ui
+33	组件库	ElemeFE/mint-ui	16407	MIT	2022-02-28	false	Mobile UI elements for Vue.js	https://github.com/ElemeFE/mint-ui
+34	组件库	adobe/react-spectrum	16144	Apache-2.0	2026-12-17	false	A collection of libraries and tools that help you build adaptive, accessible, and robust user experiences.	https://github.com/adobe/react-spectrum
+35	组件库	callstack/react-native-paper	14515	MIT	2026-12-17	false	Material Design for React Native (Android & iOS)	https://github.com/callstack/react-native-paper
+36	组件库	tamagui/tamagui	14340	MIT	2026-12-13	false	Style React fast with 100% parity on React Native, an optional UI kit, and optimizing compiler.	https://github.com/tamagui/tamagui
+37	动效	formkit/auto-animate	14017	MIT	2026-11-24	false	A zero-config, drop-in animation utility that adds smooth transitions to your web app. You can use it with Rea	https://github.com/formkit/auto-animate
+38	组件库	Semantic-Org/Semantic-UI-React	13184	MIT	2024-11-22	false	The official Semantic-UI-React integration	https://github.com/Semantic-Org/Semantic-UI-React
+39	设计系统	primer/css	13065	MIT	2026-12-17	false	Primer is GitHub's design system. This is the CSS implementation	https://github.com/primer/css
+40	组件库	segmentio/evergreen	12427	MIT	2026-06-25	false	🌲 Evergreen React UI Framework by Segment	https://github.com/segmentio/evergreen
+41	组件库	ant-design/ant-design-mobile	12133	MIT	2026-11-30	false	Essential UI blocks for building mobile web apps.	https://github.com/ant-design/ant-design-mobile
+42	组件库	mui/base-ui	11667	MIT	2026-12-17	false	Unstyled UI components for building accessible web apps and design systems. From the creators of Radix, Floati	https://github.com/mui/base-ui
+43	组件库	material-components/material-web	11551	Apache-2.0	2026-12-17	false	Material Design Web Components	https://github.com/material-components/material-web
+44	图标	microsoft/fluentui-system-icons	11064	MIT	2026-12-14	false	Fluent System Icons are a collection of familiar, friendly and modern icons from Microsoft.	https://github.com/microsoft/fluentui-system-icons
+45	组件库	unovue/shadcn-vue	10921	MIT	2026-12-16	false	Vue port of shadcn-ui	https://github.com/unovue/shadcn-vue
+46	设计系统	DouyinFE/semi-design	10849	见仓库	2026-11-24	false	🚀A modern, comprehensive, flexible design system and React UI library, AI-friendly built-in.🎨Provide 3000+ Des	https://github.com/DouyinFE/semi-design
+47	组件库	MudBlazor/MudBlazor	10686	MIT	2026-12-17	false	Blazor Component Library based on Material Design principles. Do more with Blazor, utilizing CSS and keeping J	https://github.com/MudBlazor/MudBlazor
+48	组件库	akveo/react-native-ui-kitten	10668	MIT	2026-10-06	false	React Native UI library built on the Eva Design System: 30+ themeable, accessible components for iOS, Android 	https://github.com/akveo/react-native-ui-kitten
+49	设计系统	carbon-design-system/carbon	9704	Apache-2.0	2026-12-17	false	A design system built by IBM	https://github.com/carbon-design-system/carbon
+50	设计系统	microsoft/fast	9703	见仓库	2026-12-16	false	The adaptive interface system for modern web experiences.	https://github.com/microsoft/fast

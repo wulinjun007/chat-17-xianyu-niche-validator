@@ -1,0 +1,34 @@
+mech	simonw/datasette	11823	Apache-2.0	2026-12-16	false	An open source multi-tool for exploring and publishing data	https://github.com/simonw/datasette
+mech	Domainsun/awesome-chinese-secondhand-slang	946	MIT	2026-10-19	false	🐟 中国二手交易暗语全书与避坑合规指南 (闲鱼 / 转转 / 小红书 4,476+ 条实战暗号变体、卖家潜台词透视与买家验货防割指南)	https://github.com/Domainsun/awesome-chinese-secondhand-slang
+mech	Usagi-org/ai-goofish-monitor	22384	MIT	2026-12-13	false	基于 Playwright 和AI实现的闲鱼多任务实时/定时监控与智能分析系统，配备了功能完善的后台管理UI。帮助用户从闲鱼海量商品中，找到心仪产品。商业版请访问 https://mygoofish.com/	https://github.com/Usagi-org/ai-goofish-monitor
+mech	frictionlessdata/frictionless-py	865	MIT	2026-11-24	false	Data management framework for Python that provides functionality to describe, extract, validate, and transform tabular data	https://github.com/frictionlessdata/frictionless-py
+mech	ArchiveBox/ArchiveBox	29229	MIT	2026-12-17	false	🗃 Open source self-hosted web archiving. Takes URLs/browser history/bookmarks/Pocket/Pinboard/etc., saves HTML, JS, PDFs, media, and more...	https://github.com/ArchiveBox/ArchiveBox
+mech	dgtlmoon/changedetection.io	36487	Apache-2.0	2026-12-17	false	Best and simplest tool for website change detection, web page monitoring, and website change alerts. Perfect for tracking content changes, price drops, restock 	https://github.com/dgtlmoon/changedetection.io
+mech	simonw/sqlite-utils	2292	Apache-2.0	2026-12-14	false	Python CLI utility and library for manipulating SQLite databases	https://github.com/simonw/sqlite-utils
+mech	OpenRefine/OpenRefine	12237	BSD-3-Clause	2026-12-15	false	OpenRefine is a free, open source power tool for working with messy data and improving it	https://github.com/OpenRefine/OpenRefine
+mech	fancyboi999/goofish-cli	579	Apache-2.0	2026-12-14	false	闲鱼 CLI · 原生支持 MCP · 为 AI Agent 而生 | Goofish (Xianyu) automation CLI · MCP-ready · Built for AI Agents	https://github.com/fancyboi999/goofish-cli
+mech	fivetran/great_expectations	11992	Apache-2.0	2026-12-15	false	Always know what to expect from your data.	https://github.com/fivetran/great_expectations
+mech	duckdb/duckdb	44060	MIT	2026-12-17	false	DuckDB is a high-performance analytical database system	https://github.com/duckdb/duckdb
+mech	pandas-dev/pandas	50807	BSD-3-Clause	2026-12-17	false	Flexible and powerful data analysis / manipulation library for Python, providing labeled data structures similar to R data.frame objects, statistical functions,	https://github.com/pandas-dev/pandas
+mech	microsoft/playwright	102745	Apache-2.0	2026-12-17	false	Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. 	https://github.com/microsoft/playwright
+mech	streamlit/streamlit	46805	Apache-2.0	2026-12-17	false	Streamlit — The agent-native framework for data apps and dashboards.	https://github.com/streamlit/streamlit
+mech	webrecorder/browsertrix-crawler	1217	AGPL-3.0	2026-12-16	false	Run a high-fidelity browser-based web archiving crawler in a single Docker container	https://github.com/webrecorder/browsertrix-crawler
+mech	apache/echarts	67973	Apache-2.0	2026-12-15	false	Apache ECharts is a powerful, interactive charting and data visualization library for browser	https://github.com/apache/echarts
+mech	metabase/metabase	50981	见仓库	2026-12-17	false	The easy-to-use open source Business Intelligence and Embedded Analytics tool that lets everyone work with data :bar_chart:	https://github.com/metabase/metabase
+mech	shaxiu/XianyuAutoAgent	10072	GPL-3.0	2026-06-10	false	智能闲鱼客服机器人系统：专为闲鱼平台打造的AI值守解决方案，实现闲鱼平台7×24小时自动化值守，支持多专家协同决策、智能议价和上下文感知对话。	https://github.com/shaxiu/XianyuAutoAgent
+xy	Usagi-org/ai-goofish-monitor	22384	MIT	2026-12-13	false	基于 Playwright 和AI实现的闲鱼多任务实时/定时监控与智能分析系统，配备了功能完善的后台管理UI。帮助用户从闲鱼海量商品中，找到心仪产品。商业版请访问 https://mygoofish.com/	https://github.com/Usagi-org/ai-goofish-monitor
+xy	shaxiu/XianyuAutoAgent	10072	GPL-3.0	2026-06-10	false	智能闲鱼客服机器人系统：专为闲鱼平台打造的AI值守解决方案，实现闲鱼平台7×24小时自动化值守，支持多专家协同决策、智能议价和上下文感知对话。	https://github.com/shaxiu/XianyuAutoAgent
+xy	zhinianboke/xianyu-auto-reply	8712	AGPL-3.0	2026-12-15	false	闲鱼自动回复管理系统是一个基于 Python + FastAPI 开发的自动化客服系统，专为闲鱼平台设计。系统通过 WebSocket 连接闲鱼服务器，实时接收和处理消息，提供智能化的自动回复服务。同时集成闲鱼自动发货，自动评价，自动擦亮等功能，实现闲鱼虚拟商品自动化流程。	https://github.com/zhinianboke/xianyu-auto-reply
+xy	GuDong2003/xianyu-auto-reply-fix	3206	AGPL-3.0	2026-12-17	false	闲鱼智能客服系统，支持多账号管理、AI自动回复、自动发货确认、多渠道消息通知，提供完整的 Web 管理后台	https://github.com/GuDong2003/xianyu-auto-reply-fix
+xy	Christ9038/Ydisks-Xianyu-Helper	2713	Apache-2.0	2026-12-16	false	闲鱼多账号自动发货、消息回复系统——基于 Go 与 React 构建	https://github.com/Christ9038/Ydisks-Xianyu-Helper
+xy	cv-cat/XianYuApis	1855	none	2026-08-18	false	闲鱼算法逆向，闲鱼api，websockets自动运营，咸鱼AI Agent基座	https://github.com/cv-cat/XianYuApis
+xy	23Star/xianyu-super-butler	1630	AGPL-3.0	2026-12-17	false	闲鱼超级管家是一款全面升级的xy自动发货平台，自动滑块、发货、评价、要花、擦亮通通稳定支持，时刻维护！时刻更新！坚决保证使用世界上最强 AI模型(6 Astra\\6 Sol 、ops 5)vibecoding！ 群在最后面,不想部署用在线的xy.corleom.com（免费、最新、安全，托管账号AI自动过滑块）	https://github.com/23Star/xianyu-super-butler
+xy	superboyyy/xianyu_spider	941	none	2026-09-18	false	闲鱼爬虫，基于闲鱼网页端开发，使用 FastAPI 构建的闲鱼商品搜索接口，支持异步并发请求和自动化数据去重存储。现已支持登录。	https://github.com/superboyyy/xianyu_spider
+xy	pbeenigg/LittleCrawler	765	MIT	2026-08-09	false	LittleCrawler（小爬虫），支持小红书（xhs）｜ 知乎（zh）|  闲鱼（xy）平台的公开信息抓取。	https://github.com/pbeenigg/LittleCrawler
+xy	achun1107/xianyu-auto-listing	725	none	2026-12-02	false	闲鱼自动化上架工具：输一句「城市 明星」自动出图、算标题/分类/规格并发布到闲鱼店铺（Xianyu / Goofish auto listing for proxy-bidding & ticketing）	https://github.com/achun1107/xianyu-auto-listing
+xy	chemmhi/FishAgent	722	AGPL-3.0	2026-12-17	false	闲鱼 Agent（FishAgent） 是面向闲鱼卖家的 AI 运营自动化平台，支持闲鱼 AI 客服、闲鱼消息自动回复、闲鱼商品管理、闲鱼订单管理、闲鱼卡密自动发货和多闲鱼账号管理，AI优化商品并一键发布到闲鱼。 Xianyu (Goofish) AI agent for seller automation, xian	https://github.com/chemmhi/FishAgent
+xy	cv-cat/catbus	719	MIT	2026-12-16	false	一个命令操作小红书、抖音、TikTok、B 站、快手、微博、闲鱼、淘宝、京东、X：统一的命令与 JSON 输出，给人和 AI Agent 用	https://github.com/cv-cat/catbus
+xy	fancyboi999/goofish-cli	579	Apache-2.0	2026-12-14	false	闲鱼 CLI · 原生支持 MCP · 为 AI Agent 而生 | Goofish (Xianyu) automation CLI · MCP-ready · Built for AI Agents	https://github.com/fancyboi999/goofish-cli
+xy	Domainsun/awesome-chinese-secondhand-slang	946	MIT	2026-10-19	false	🐟 中国二手交易暗语全书与避坑合规指南 (闲鱼 / 转转 / 小红书 4,476+ 条实战暗号变体、卖家潜台词透视与买家验货防割指南)	https://github.com/Domainsun/awesome-chinese-secondhand-slang
+global	driscoll42/ebayMarketAnalyzer	278	none	2022-12-08	false	Scrape all eBay sold listings to determine average/median pricing, plot listings over time with trend lines, and extract to excel	https://github.com/driscoll42/ebayMarketAnalyzer
+global	MaxKmet/idea-validation-agents	538	MIT	2026-06-16	false	AI agents that act as your personal venture analyst - from startup idea brainstorming to full validation and go-to-market strategy. Built for developers who'd r	https://github.com/MaxKmet/idea-validation-agents

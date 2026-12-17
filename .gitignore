@@ -1,0 +1,4 @@
+trials/node_modules/
+trials/shot*.png
+trials/shots/
+.DS_Store

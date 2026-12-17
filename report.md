@@ -59,9 +59,7 @@
 | 17 | [metabase/metabase](https://github.com/metabase/metabase) | 50,977 | AGPL-3.0（主体，见 LICENSE-AGPL.txt）+ 企业版目录另授权 | c48e07f 2026-12-17 | 16 | 20 | 12 | 6 | **54** | 源码或文档可见 | 自助 BI | 多人协作时才需要 |
 | 18 | [shaxiu/XianyuAutoAgent](https://github.com/shaxiu/XianyuAutoAgent) | 10,069 | GPL-3.0 | 540bbc2 2026-06-10 | 10 | 14 | 10 | 5 | **39** | 源码或文档可见 | 闲鱼自动客服机器人 | 反面例子：自动对话与「不联系」冲突 |
 
-每仓一张中文 SVG：[01](media/repos/01.svg)、[02](media/repos/02.svg)、[03](media/repos/03.svg)、[04](media/repos/04.svg)、[05](media/repos/05.svg)、[06](media/repos/06.svg)、[07](media/repos/07.svg)、[08](media/repos/08.svg)、[09](media/repos/09.svg)、[10](media/repos/10.svg)、[11](media/repos/11.svg)、[12](media/repos/12.svg)、[13](media/repos/13.svg)、[14](media/repos/14.svg)、[15](media/repos/15.svg)、[16](media/repos/16.svg)、[17](media/repos/17.svg)、[18](media/repos/18.svg)
-
-![三分支图](media/branches.svg)
+> 第 6 轮改版撤下了每仓一张的 SVG 评分卡和三分支图（与「证据」主题无关的装饰），仓库信息改由首页的评分条列表呈现。
 
 ### Top 3 实测
 
@@ -69,6 +67,40 @@
 2. **Domainsun/awesome-chinese-secondhand-slang — 实测通过**。命令：git clone --depth 1 https://github.com/Domainsun/awesome-chinese-secondhand-slang.git slang && python3 trials/t3_slang.py。读 data/slang-dictionary.json：149 条、5082 个变体、27 个类别，和本方向品类相关的 20 条。README 里自报的数字前后不一致（4,476+ / 4,569+ / 徽章 5,082,569+），以实测为准。该仓库也收录「规避平台审核」类条目，本站只取 condition-slang 类 7 条做验货提示。
 3. **Usagi-org/ai-goofish-monitor — 实测受限**。原因：它要用闲鱼登录态（cookie）和 AI 接口密钥，用 Playwright 定时自动访问闲鱼。按规范本站不读取或使用任何 cookie / 密钥，也不自动访问闲鱼，所以没运行。若你自己决定试用，可复制命令（官方 README 方式）：git clone https://github.com/Usagi-org/ai-goofish-monitor.git && cd ai-goofish-monitor && cp .env.example .env（自己填写，勿外传）&& docker compose up -d。请先确认符合闲鱼用户协议。
 附加：**frictionless-py — 实测通过**。frictionless validate demo-samples.csv：通过，12 个字段、25 行、0 个错误。第一次运行报「path is not safe」（frictionless 默认拒绝上级目录路径），改为先复制到当前目录再校验。版本 5.21.0。
+
+### 闲鱼生态里的 14 个仓库（2026-12-18 快照）
+
+按星标排列。这一组只读了元数据和仓库自己的简介，**全部未运行**。数据在 `data/repos-snapshot.tsv` / `data/repos.js`。
+
+| # | 仓库 | ★ | 许可 | 最近推送 | 类型 | 与本站边界的关系 |
+|---|---|---|---|---|---|---|
+| 1 | [Usagi-org/ai-goofish-monitor](https://github.com/Usagi-org/ai-goofish-monitor) | 22,384 | MIT | 2026-12-13 | 自动访问 | 用登录态定时监控闲鱼。按本站边界不运行。 |
+| 2 | [shaxiu/XianyuAutoAgent](https://github.com/shaxiu/XianyuAutoAgent) | 10,072 | GPL-3.0 | 2026-06-10 | 自动客服 | 自动回复买家。和「不联系」直接冲突，只作为反面例子。 |
+| 3 | [zhinianboke/xianyu-auto-reply](https://github.com/zhinianboke/xianyu-auto-reply) | 8,712 | AGPL-3.0 | 2026-12-15 | 自动客服 | 自动回复与议价。同上。 |
+| 4 | [GuDong2003/xianyu-auto-reply-fix](https://github.com/GuDong2003/xianyu-auto-reply-fix) | 3,206 | AGPL-3.0 | 2026-12-17 | 自动客服 | 多账号自动回复、自动发货确认。同上。 |
+| 5 | [Christ9038/Ydisks-Xianyu-Helper](https://github.com/Christ9038/Ydisks-Xianyu-Helper) | 2,713 | Apache-2.0 | 2026-12-16 | 自动发货 | 多账号自动发货与消息回复。同上。 |
+| 6 | [cv-cat/XianYuApis](https://github.com/cv-cat/XianYuApis) | 1,855 | 无 | 2026-08-18 | 接口逆向 | 闲鱼算法与接口逆向。涉及平台规则，不采用。 |
+| 7 | [23Star/xianyu-super-butler](https://github.com/23Star/xianyu-super-butler) | 1,630 | AGPL-3.0 | 2026-12-17 | 自动发货 / 养号 | 自动发货、评价、擦亮等。同上。 |
+| 8 | [Domainsun/awesome-chinese-secondhand-slang](https://github.com/Domainsun/awesome-chinese-secondhand-slang) | 946 | MIT | 2026-10-19 | 暗语词典 | 只取成色类 7 条做验货提示，已用于录入表单。 |
+| 9 | [superboyyy/xianyu_spider](https://github.com/superboyyy/xianyu_spider) | 941 | 无 | 2026-09-18 | 爬虫 | 商品搜索接口与并发抓取。和「不批量抓取」冲突。 |
+| 10 | [pbeenigg/LittleCrawler](https://github.com/pbeenigg/LittleCrawler) | 765 | MIT | 2026-08-09 | 多平台抓取 | 抓取小红书、知乎、闲鱼公开信息。同上。 |
+| 11 | [achun1107/xianyu-auto-listing](https://github.com/achun1107/xianyu-auto-listing) | 725 | 无 | 2026-12-02 | 自动上架 | 一句指令自动出图并发布。和「不发布」冲突。 |
+| 12 | [chemmhi/FishAgent](https://github.com/chemmhi/FishAgent) | 722 | AGPL-3.0 | 2026-12-17 | 卖家运营自动化 | AI 客服、商品与订单管理、卡密发货。同上。 |
+| 13 | [cv-cat/catbus](https://github.com/cv-cat/catbus) | 719 | MIT | 2026-12-16 | 多平台命令行 | 一个命令操作多个内容平台。涉及各平台规则，未运行。 |
+| 14 | [fancyboi999/goofish-cli](https://github.com/fancyboi999/goofish-cli) | 579 | Apache-2.0 | 2026-12-14 | 自动化 CLI / MCP | 为 AI Agent 提供闲鱼命令行。需要登录态，未运行。 |
+
+### 全球参照（2026-12-18 逐条打开核对）
+
+| 参照 | 页面自己的说法 | 对本站的启发 |
+|---|---|---|
+| [eBay · Product research（Terapeak）](https://www.ebay.com/help/selling/selling-tools/terapeak-research-and-SEO?id=4853) | 可查「the last 3 years of eBay sales data」，包括平均成交价、成交价区间、售出率（90 天内）和卖出过该商品的卖家数 | 平台把 L5–L7 做成了产品。闲鱼没有公开数据，只能手动抽样 |
+| [Yahoo! JAPAN Auctions 落札相場](https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC) | 已结束拍卖的落札价格检索，结果页标题「すべての落札相場・落札価格」 | 成交价可检索是成熟二手市场的基本功能 |
+| [WatchCount](https://www.watchcount.com/) | 「eBay's Sold Item Prices & Most Popular Live Listings」 | 成交数据公开后，第三方工具才成立 |
+| [PriceCharting](https://www.pricecharting.com/) | 「Price Guides for Games, Cards & Comics」 | 成交记录 → 价格指南，和「样本 → 中位数」同一种计算 |
+| [GRADE](https://www.gradeworkinggroup.org/) | 2000 年成立的证据分级工作组，先给证据确定性分级、再给推荐强度 | 证据阶梯的思路来源 |
+| [The Mom Test](https://momtestbook.com/) | 别问「你会买吗」，看对方已经做了什么 | 「想要 ≠ 成交」是同一个坑 |
+
+GitHub 上的同类项目：[driscoll42/ebayMarketAnalyzer](https://github.com/driscoll42/ebayMarketAnalyzer)（278 ★，抓 eBay 已成交列表算均价 / 中位数，2022 年 12 月后未更新，无许可证）、[MaxKmet/idea-validation-agents](https://github.com/MaxKmet/idea-validation-agents)（538 ★，MIT，AI 当风险分析师做想法验证）。只读简介，未运行。
 
 ### 最值得移植的机制
 
@@ -96,8 +128,9 @@
 - 20 个细分数据：data/segments.js，全部转录自对话并带来源标注。
 - 成色暗语：data/condition-slang.js，摘自 awesome-chinese-secondhand-slang（MIT）condition-slang 类 7 条，只用于提示买家验货。该仓库还收录了「规避平台审核」类条目，本站不采用。
 - 虚构示例：samples/demo-samples.csv，25 条，型号写成「示例A/B/C」，不代表真实市场。
-- 插图：3 张由图像生成工具生成，页面上都标了「AI 生成」。
-- 视觉风格：「快递面单·打包台」，传送带灰底 + 面单白卡 + 封箱胶带黄 + 条码黑 + 红章，已登记在 STYLES_CLAIMED.md。
+- 数据快照：`data/repos.js`（可借机制 18 / 闲鱼生态 14 / 全球同类 2）、`data/design-systems.js`（GitHub 星标前 50 的设计系统与组件库），由 `trials/fetch_repos.sh`、`trials/fetch_design_systems.sh`、`trials/build_data.mjs` 生成。
+- 视觉风格（第 6 轮）：Apple 发布会「便当格」——纯黑首屏，白、米白、黑色块交替，卡片只有 1px 发丝线，单一交互蓝。令牌与动效取值全部来自 GitHub 上的头部设计系统源码，列在首页「设计参照」和第 11 节。
+- 无插图、无网络字体、无第三方脚本；页面可视化全部由 HTML / CSS / 内联 SVG 画出。
 
 ## 06 100 倍放大（只分析，不改代码）
 
@@ -164,7 +197,7 @@
 
 额外模型：**信息架构里的「置信标签」**——每个数字旁边写来源和级别。这和座舱里「告警分级 + 来源可追溯」的设计是同一个思路（推断），可以写进 HMI 作品集。
 
-## 09 5 轮去 AI 味
+## 09 6 轮去 AI 味
 
 每轮修的都是做的过程中实际发现的问题，详见 [iterations/ROUND_LOG.md](iterations/ROUND_LOG.md)。
 
@@ -173,17 +206,28 @@
 - R3：手机上整页横向溢出到 406px
 - R4：frictionless 校验示例表时报「path is not safe」，第一次的 t3 结果是假失败
 - R5：虚构示例里 S01、S06 一条链接都没留，汇总却盖了「证据较充分」的章，和页面反复强调的「没有链接就无法回查」自相矛盾
+- R6：整站的 AI 味——快递面单拟物（2px 黑边框、胶带黄导航、条码、红章）+ 3 张 AI 生成插图（344KB 内嵌 base64）+ 12,971px 长的文字墙；换成 Apple 发布会「便当格」，插图换成数据图（证据阶梯楼梯图、共享对数价格条、阈值圆环、价格散点带），表格拆成可扫读的卡片
 
 ## 10 验证 {#verify}
 
 | 检查 | 结果 | 记录 |
 |---|---|---|
-| t1 核心单元 + 页面端到端（本地 Chromium） | 34/34 | trials/t1_result.json |
-| t1 页面端到端（线上 GitHub Pages） | 34/34 | trials/t1_live_result.json |
+| t1 核心单元 + 页面端到端（本地 Chromium） | 59/59 | trials/t1_result.json |
+| t1 页面端到端（线上 GitHub Pages） | 部署后复跑 | trials/t1_live_result.json |
 | t3 Top 3 实测 | datasette 实测通过 / 暗语词典 实测通过 / ai-goofish-monitor 实测受限；frictionless 附加实测通过 | trials/t3_*_result.json |
-| t5 页面检查（本地）：axe WCAG 2.1 AA 违规 0；390px 横向溢出 无（390）；脚本错误 0；对外请求 0 | 通过 | trials/t5_result.json |
-| t5 页面检查（线上）：axe WCAG 2.1 AA 违规 0；390px 横向溢出 无（390）；脚本错误 0；对外请求 0 | 通过 | trials/t5_live_result.json |
-| curl HEAD 全部文件 | 57/57 返回 200 | trials/head_check.txt |
+| t5 页面检查（本地）：axe WCAG 2.1 / 2.2 AA 违规 0；390 / 480 / 734 / 768 / 1024 / 1068 / 1280 / 1440 八个宽度横向溢出 无；脚本错误 0；对外请求 0 | 通过 | trials/t5_result.json |
+| t5 页面检查（线上） | 部署后复跑 | trials/t5_live_result.json |
+| t6 设计检查（本地）：文字对比度 1,842 处最低 4.59；过渡只动 8 个非重排属性、最长 600ms；无 CSS 关键帧动画；减少动态效果下时长为 0；390px 下 79 个触控目标均 ≥ 44px；外链 97 条全部可达 | 9/9 通过 | trials/t6_result.json |
+| curl HEAD 全部文件 | 部署后复跑 | trials/head_check.txt |
+
+## 11 设计参照（第 6 轮改版）
+
+- **风格来源**：appleslides.com 的「近黑画布 + 便当格卡片 + 系统字体」；Apple DESIGN.md（VoltAgent/awesome-design-md 收录，MIT）的颜色、字体阶梯、圆角、间距、组件规则；Apple HIG · Typography / Motion。
+- **动效令牌**：四档时长 100 / 150 / 250 / 400ms（圆环 600ms）、三条缓动 `cubic-bezier(0.1,0.9,0.2,1)` / `cubic-bezier(0.9,0.1,1,0.2)` / `cubic-bezier(0.33,0,0.67,1)`，取自 Fluent 的 curveDecelerateMax / curveAccelerateMax / curveEasyEase；时长档位参照 Fluent durations.ts 与 Polaris motion.ts，并收窄到四档。
+- **组件库做法**：Headless UI / Radix Primitives / Base UI 的「行为与样式分层」；每个控件定义 hover、active、focus-visible、disabled、empty、error；按下 `scale(0.95)`，聚焦 2px 实线环 + 2px 偏移。
+- **不透明度与阴影**：卡片不加阴影，只用 1px 发丝线；层次靠白 / 米白 / 黑交替，色块本身就是分隔。
+- **GitHub 星标前 50 的设计系统与组件库**：完整表在 `data/design-systems.tsv` 与首页「设计参照」；品牌规范排名偏低（Carbon 第 49、FAST 第 50，Polaris / Lightning / Orbit / TDesign 未进前 50），所以令牌取材不只取前 50。
+- **验证**：t5（axe 0 违规、八宽度无溢出）、t6（对比度、动效属性、减少动态效果、触控目标、外链）全部通过，见第 10 节。
 
 ## 需要你本人确认
 

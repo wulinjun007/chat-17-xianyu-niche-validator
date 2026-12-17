@@ -1,11 +1,63 @@
 {
+ "widths": {
+  "390": {
+   "before": 390,
+   "after": 390,
+   "ok": true
+  },
+  "480": {
+   "before": 480,
+   "after": 480,
+   "ok": true
+  },
+  "734": {
+   "before": 734,
+   "after": 734,
+   "ok": true
+  },
+  "768": {
+   "before": 768,
+   "after": 768,
+   "ok": true
+  },
+  "1024": {
+   "before": 1024,
+   "after": 1024,
+   "ok": true
+  },
+  "1068": {
+   "before": 1068,
+   "after": 1068,
+   "ok": true
+  },
+  "1280": {
+   "before": 1280,
+   "after": 1280,
+   "ok": true
+  },
+  "1440": {
+   "before": 1440,
+   "after": 1440,
+   "ok": true
+  }
+ },
+ "axe": {
+  "desktop": {
+   "v": [],
+   "passes": 35,
+   "incomplete": 3
+  },
+  "mobile": {
+   "v": [],
+   "passes": 36,
+   "incomplete": 3
+  }
+ },
+ "pageErrors": [],
+ "external": [],
+ "revealed-desktop": true,
+ "revealed-mobile": false,
  "axeViolations": 0,
- "axeDetail": [],
- "axePasses": 32,
- "overflow": "无（390）",
- "pageErrors": 0,
- "errs": [],
- "external": 0,
- "ext": [],
+ "overflow": "无（390 / 480 / 734 / 768 / 1024 / 1068 / 1280 / 1440）",
  "pass": true
 }

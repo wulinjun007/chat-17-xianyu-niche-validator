@@ -1,8 +1,8 @@
 {
-  "at": "2026-12-17T07:53:08.537Z",
-  "base": "http://127.0.0.1:18317/",
-  "passed": 34,
-  "total": 34,
+  "at": "2026-12-17T17:43:59.416Z",
+  "base": "http://127.0.0.1:8765/",
+  "passed": 59,
+  "total": 59,
   "results": [
     {
       "name": "20 个细分、编号不重复、全部带来源标注",
@@ -28,6 +28,11 @@
       "name": "S02 有「卖掉了」标识，级别到 L5 状态标识",
       "pass": true,
       "info": null
+    },
+    {
+      "name": "证据分布 L0–L7 = 1 / 2 / 9 / 5 / 0 / 3 / 0 / 0，没有一个到 L6 或 L7",
+      "pass": true,
+      "info": "1/2/9/5/0/3/0/0"
     },
     {
       "name": "拦截手机号",
@@ -109,12 +114,52 @@
       "info": null
     },
     {
+      "name": "首屏大数字计数结束为 20 和 5（进场动画 900ms 后）",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "首屏小数字：停在 L2 的 9 个、到 L5 的 3 个、到 L6–L7 的 0 个",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "阶梯图 7 级，数字与核心计算一致",
+      "pass": true,
+      "info": null
+    },
+    {
       "name": "看板渲染 20 个细分",
       "pass": true,
       "info": null
     },
     {
-      "name": "品类筛选「显示器」剩 5 个",
+      "name": "每个细分卡片都有 7 格证据条；19 个有价格条，S20 没有",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "品类筛选「显示器」剩 5 个，chip 状态为按下",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "点回「全部」恢复 20 个",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "按最低挂牌价排序后第一个是 S06（¥18）",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "点阶梯 L5 后看板只剩 S02、S04、S08，并出现筛选提示",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "清除阶梯筛选后恢复 20 个",
       "pass": true,
       "info": null
     },
@@ -134,7 +179,7 @@
       "info": null
     },
     {
-      "name": "合格样本保存 1 条并出现汇总",
+      "name": "合格样本保存 1 条并出现汇总，表单旁有确认提示",
       "pass": true,
       "info": null
     },
@@ -149,9 +194,39 @@
       "info": null
     },
     {
+      "name": "S06 四道门槛：前三道过、留链接没过",
+      "pass": true,
+      "info": "true/true/true/false"
+    },
+    {
+      "name": "阈值圆环动画结束位置与数值一致（3 × 4 个）",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "S09「弱信号」四道门槛全部没过",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "每个汇总都有价格散点带，S01 有 9 个点",
+      "pass": true,
+      "info": null
+    },
+    {
       "name": "改阈值后汇总即时变「待抽样」",
       "pass": true,
       "info": null
+    },
+    {
+      "name": "待抽样时四道门槛显示为灰色",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "重复载入虚构示例不会翻倍（按链接或 细分|型号|价格 去重）",
+      "pass": true,
+      "info": "虚构示例：导入 0 条，跳过 25 条（不合格、疑似联系方式或重复）。"
     },
     {
       "name": "刷新后样本仍在（localStorage）",
@@ -164,7 +239,7 @@
       "info": null
     },
     {
-      "name": "导出 JSON 含阈值和 3 个汇总",
+      "name": "导出 JSON 含阈值和 3 个汇总（刷新后阈值回到默认 8）",
       "pass": true,
       "info": null
     },
@@ -174,9 +249,67 @@
       "info": null
     },
     {
+      "name": "可借机制 18 个、闲鱼生态 14 个、全球同类 2 个都渲染",
+      "pass": true,
+      "info": [
+        18,
+        14
+      ]
+    },
+    {
+      "name": "长列表默认只显示前 8 个，其余 10 + 6 个折叠",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "点「展开」后 18 个全部可见，按钮状态同步",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "再点一次收回到 8 个",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "闲鱼生态按星标从高到低排列",
+      "pass": true,
+      "info": "22384,10072,8712,3206,2713,1855,1630,946,941,765,725,722,719,579"
+    },
+    {
+      "name": "闲鱼生态 14 个全部标了「未运行」",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "设计系统清单 50 条、按星标降序",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "设计系统清单按类别筛选生效",
+      "pass": true,
+      "info": null
+    },
+    {
       "name": "页面脚本无错误",
       "pass": true,
       "info": []
+    },
+    {
+      "name": "开启「减少动态效果」：大数字直接显示终值、无位移、过渡时长归零",
+      "pass": true,
+      "info": {
+        "count": "20",
+        "opacity": "1",
+        "transform": "none",
+        "dur": "1e-05s"
+      }
+    },
+    {
+      "name": "开启「减少动态效果」：圆环直接画满",
+      "pass": true,
+      "info": null
     }
   ]
 }
