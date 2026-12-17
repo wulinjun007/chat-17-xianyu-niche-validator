@@ -295,7 +295,7 @@
       var t5txt = function (x) { return '通过：axe 违规 ' + x.axeViolations + '；' + Object.keys(x.widths || {}).length + ' 个宽度无横向溢出；脚本错误 ' + x.pageErrors.length + '；对外请求 ' + x.external.length; };
       if (t5 && t5.pass) set('v-t5', t5txt(t5));
       if (t5l && t5l.pass) set('v-t5l', t5txt(t5l));
-      if (t6) { var c = t6.contrast || {}, l = t6.links || {}; set('v-t6', t6.passed + '/' + t6.total + ' 通过：对比度 ' + c.checked + ' 处最低 ' + c.minRatio + '；触控目标 ' + (t6.targets ? t6.targets.checked : '—') + ' 个；外链 ' + l.total + ' 条可达 ' + (l.total - l.failed.length)); }
+      if (t6) { var c = t6.contrast || {}, l = t6.links || {}; set('v-t6', t6.passed + '/' + t6.total + ' 通过：对比度 ' + c.checked + ' 处最低 ' + c.minRatio + '；触控目标 ' + (t6.targets ? t6.targets.checked : '—') + ' 个；外链 ' + (l.total - l.failed.length) + '/' + l.total + ' 条可达'); }
       if (hc) { var lines = hc.split('\n').filter(function (l) { return l.trim(); }); var okN = lines.filter(function (l) { return l.indexOf('200 ') === 0; }).length; set('v-head', okN + '/' + lines.length + ' 返回 200'); }
       var tiles = [];
       if (t1) tiles.push(['t1 本地', t1.passed + '/' + t1.total, '条断言通过', '核心单元 + 页面端到端，本地 Chromium', '']);
