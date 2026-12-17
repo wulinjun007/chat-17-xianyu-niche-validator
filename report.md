@@ -213,10 +213,11 @@ GitHub 上的同类项目：[driscoll42/ebayMarketAnalyzer](https://github.com/d
 | 检查 | 结果 | 记录 |
 |---|---|---|
 | t1 核心单元 + 页面端到端（本地 Chromium） | 59/59 | trials/t1_result.json |
-| t1 页面端到端（线上 GitHub Pages） | 部署后复跑 | trials/t1_live_result.json |
+| t1 页面端到端（线上 GitHub Pages） | 59/59 | trials/t1_live_result.json |
 | t3 Top 3 实测 | datasette 实测通过 / 暗语词典 实测通过 / ai-goofish-monitor 实测受限；frictionless 附加实测通过 | trials/t3_*_result.json |
 | t5 页面检查（本地）：axe WCAG 2.1 / 2.2 AA 违规 0；390 / 480 / 734 / 768 / 1024 / 1068 / 1280 / 1440 八个宽度横向溢出 无；脚本错误 0；对外请求 0 | 通过 | trials/t5_result.json |
-| t5 页面检查（线上） | 部署后复跑 | trials/t5_live_result.json |
+| t5 页面检查（线上）：axe 违规 0；八个宽度无横向溢出；脚本错误 0；对外请求 0 | 通过 | trials/t5_live_result.json |
+| t6 设计检查（线上） | 9/9 通过（对比度最低 4.59；外链 97/97） | trials/t6_live_result.json |
 | t6 设计检查（本地）：文字对比度 1,842 处最低 4.59；过渡只动 8 个非重排属性、最长 600ms；无 CSS 关键帧动画；减少动态效果下时长为 0；390px 下 79 个触控目标均 ≥ 44px；外链 97 条全部可达 | 9/9 通过 | trials/t6_result.json |
 | curl HEAD 全部文件 | 部署后复跑 | trials/head_check.txt |
 

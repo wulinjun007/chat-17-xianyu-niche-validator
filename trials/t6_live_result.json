@@ -1,0 +1,513 @@
+{
+ "checks": [
+  {
+   "name": "文字对比度：1854 处文字全部达标（正文 ≥ 4.5，大字 ≥ 3；最低 4.59）",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "过渡属性共 8 个（background-color、border-color、box-shadow、color、opacity、outline-color、stroke-dashoffset、transform），没有会重排的属性，也没有 all",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "过渡时长最长 600ms（四档：100 / 150 / 250 / 400ms + 圆环 600ms），不超过 900ms",
+   "pass": true,
+   "info": [
+    150,
+    100,
+    400,
+    250,
+    600
+   ]
+  },
+  {
+   "name": "缓动只用定义好的三条（decelerate / accelerate / standard）",
+   "pass": true,
+   "info": [
+    "cubic-bezier(0.33, 0, 0.67, 1)",
+    "cubic-bezier(0.1, 0.9, 0.2, 1)"
+   ]
+  },
+  {
+   "name": "没有 CSS 关键帧动画（0 个 @keyframes），336 个元素带过渡，全部由状态变化或进场触发",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "减少动态效果：3001 个元素过渡时长归零（≤ 0.01ms），进场元素无位移，锚点瞬间跳转，计数直接到终值",
+   "pass": true,
+   "info": {
+    "elements": 3001,
+    "maxTransitionMs": 0.00001,
+    "revealWithTransform": 0,
+    "scrollBehavior": "auto",
+    "count": "20"
+   }
+  },
+  {
+   "name": "触控目标：390px 下 79 个控件都不小于 44px",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "字体：系统字体栈开头是 -apple-system，没有加载网络字体，样式表只有本站的 styles.css",
+   "pass": true,
+   "info": {
+    "family": "-apple-system, \"system-ui\", \"SF Pro Text",
+    "webfonts": 0,
+    "externalCss": []
+   }
+  },
+  {
+   "name": "外链：97 条逐条打开，全部返回 2xx / 3xx（GitHub 链接用 gh 接口核对）",
+   "pass": true,
+   "info": []
+  }
+ ],
+ "contrast": {
+  "checked": 1854,
+  "failures": [],
+  "minRatio": 4.59,
+  "minEl": "span.step-unit «个细分停在这里»"
+ },
+ "motion": {
+  "props": [
+   "background-color",
+   "border-color",
+   "box-shadow",
+   "color",
+   "opacity",
+   "outline-color",
+   "stroke-dashoffset",
+   "transform"
+  ],
+  "durations": [
+   150,
+   100,
+   400,
+   250,
+   600
+  ],
+  "rules": [],
+  "easings": [
+   "cubic-bezier(0.33, 0, 0.67, 1)",
+   "cubic-bezier(0.1, 0.9, 0.2, 1)"
+  ],
+  "anims": [],
+  "animated": 336
+ },
+ "reduced": {
+  "elements": 3001,
+  "maxTransitionMs": 0.00001,
+  "revealWithTransform": 0,
+  "scrollBehavior": "auto",
+  "count": "20"
+ },
+ "targets": {
+  "checked": 79,
+  "failures": []
+ },
+ "font": {
+  "family": "-apple-system, \"system-ui\", \"SF Pro Text",
+  "webfonts": 0,
+  "externalCss": []
+ },
+ "links": {
+  "total": 97,
+  "failed": [],
+  "results": [
+   {
+    "url": "https://github.com/simonw/datasette",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/Domainsun/awesome-chinese-secondhand-slang",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/Usagi-org/ai-goofish-monitor",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/frictionlessdata/frictionless-py",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/ArchiveBox/ArchiveBox",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/dgtlmoon/changedetection.io",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/simonw/sqlite-utils",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/OpenRefine/OpenRefine",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/fancyboi999/goofish-cli",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/great-expectations/great_expectations",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/duckdb/duckdb",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/pandas-dev/pandas",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/microsoft/playwright",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/streamlit/streamlit",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/webrecorder/browsertrix-crawler",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/apache/echarts",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/metabase/metabase",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/shaxiu/XianyuAutoAgent",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/zhinianboke/xianyu-auto-reply",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/GuDong2003/xianyu-auto-reply-fix",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/Christ9038/Ydisks-Xianyu-Helper",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/cv-cat/XianYuApis",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/23Star/xianyu-super-butler",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/superboyyy/xianyu_spider",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/pbeenigg/LittleCrawler",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/achun1107/xianyu-auto-listing",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/chemmhi/FishAgent",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/cv-cat/catbus",
+    "status": 200
+   },
+   {
+    "url": "https://www.ebay.com/help/selling/selling-tools/terapeak-research-and-SEO?id=4853",
+    "status": 200
+   },
+   {
+    "url": "https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC",
+    "status": 200
+   },
+   {
+    "url": "https://www.watchcount.com/",
+    "status": 200
+   },
+   {
+    "url": "https://www.pricecharting.com/",
+    "status": 200
+   },
+   {
+    "url": "https://www.gradeworkinggroup.org/",
+    "status": 200
+   },
+   {
+    "url": "https://momtestbook.com/",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/driscoll42/ebayMarketAnalyzer",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/MaxKmet/idea-validation-agents",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/twbs/bootstrap",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/shadcn-ui/ui",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/ant-design/ant-design",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/mui/material-ui",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/tailwindlabs/tailwindcss",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/DavidHDev/react-bits",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/ElemeFE/element",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/ionic-team/ionic-framework",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/Semantic-Org/Semantic-UI",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/jgthms/bulma",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/saadeghi/daisyui",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/tabler/tabler",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/vuetifyjs/vuetify",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/chakra-ui/chakra-ui",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/motiondivision/motion",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/airbnb/lottie-web",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/greensock/GSAP",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/mantinedev/mantine",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/heroui-inc/heroui",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/layui/layui",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/tailwindlabs/headlessui",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/element-plus/element-plus",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/lucide-icons/lucide",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/react-native-elements/react-native-elements",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/youzan/vant",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/iview/iview",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/react-bootstrap/react-bootstrap",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/microsoft/fluentui",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/GeekyAnts/NativeBase",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/radix-ui/primitives",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/shadcn-ui/taxonomy",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/tusen-ai/naive-ui",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/ElemeFE/mint-ui",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/adobe/react-spectrum",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/callstack/react-native-paper",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/tamagui/tamagui",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/formkit/auto-animate",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/Semantic-Org/Semantic-UI-React",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/primer/css",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/segmentio/evergreen",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/ant-design/ant-design-mobile",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/mui/base-ui",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/material-components/material-web",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/microsoft/fluentui-system-icons",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/unovue/shadcn-vue",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/DouyinFE/semi-design",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/MudBlazor/MudBlazor",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/akveo/react-native-ui-kitten",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/carbon-design-system/carbon",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/microsoft/fast",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/apple/DESIGN.md",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/microsoft/fluentui/blob/master/packages/tokens/src/global/curves.ts",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/Shopify/polaris/blob/main/polaris-tokens/src/themes/base/motion.ts",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/ant-design/ant-design/blob/master/components/theme/themes/seed.ts",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/tailwindlabs/tailwindcss/blob/main/packages/tailwindcss/theme.css",
+    "status": 200
+   },
+   {
+    "url": "https://appleslides.com/",
+    "status": 200
+   },
+   {
+    "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+    "status": 200
+   },
+   {
+    "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+    "status": 200
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Survivorship_bias",
+    "status": 200
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Goodhart%27s_law",
+    "status": 200
+   },
+   {
+    "url": "https://github.com/wulinjun007/chat-17-xianyu-niche-validator",
+    "status": 200
+   }
+  ]
+ },
+ "passed": 9,
+ "total": 9,
+ "pass": true
+}
