@@ -183,7 +183,7 @@
 | t3 Top 3 实测 | datasette 实测通过 / 暗语词典 实测通过 / ai-goofish-monitor 实测受限；frictionless 附加实测通过 | trials/t3_*_result.json |
 | t5 页面检查（本地）：axe WCAG 2.1 AA 违规 0；390px 横向溢出 无（390）；脚本错误 0；对外请求 0 | 通过 | trials/t5_result.json |
 | t5 页面检查（线上）：axe WCAG 2.1 AA 违规 0；390px 横向溢出 无（390）；脚本错误 0；对外请求 0 | 通过 | trials/t5_live_result.json |
-| curl HEAD 全部文件 | 54/57 返回 200 | trials/head_check.txt |
+| curl HEAD 全部文件 | 57/57 返回 200 | trials/head_check.txt |
 
 ## 需要你本人确认
 
