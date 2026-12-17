@@ -1,0 +1,165 @@
+{
+ "entries": 149,
+ "variants": 5082,
+ "categories": 27,
+ "topCategories": [
+  [
+   "ai-services",
+   27
+  ],
+  [
+   "digital-phone",
+   20
+  ],
+  [
+   "pc-hardware",
+   9
+  ],
+  [
+   "digital-assets",
+   9
+  ],
+  [
+   "virtual-resources",
+   8
+  ],
+  [
+   "condition-slang",
+   7
+  ],
+  [
+   "trading-terms",
+   7
+  ],
+  [
+   "anime-goods",
+   6
+  ],
+  [
+   "evasion-contact",
+   5
+  ],
+  [
+   "game-accounts",
+   5
+  ],
+  [
+   "camera-optics",
+   5
+  ],
+  [
+   "luxury-fashion",
+   5
+  ]
+ ],
+ "fields": [
+  "activeTrend",
+  "buyerAdvice",
+  "category",
+  "downvotes",
+  "explanation",
+  "id",
+  "liveness",
+  "platforms",
+  "riskLevel",
+  "sellerAdvice",
+  "sellerIntent",
+  "slangVariants",
+  "standardName",
+  "successorSlang",
+  "upvotes"
+ ],
+ "relevantEntries": 20,
+ "relevantSample": [
+  {
+   "id": "digital-phone-iphone-guanfang",
+   "name": "苹果官方小白盒官翻/官换机",
+   "cat": "digital-phone",
+   "nVariants": 42
+  },
+  {
+   "id": "pc-hardware-gpu-wash",
+   "name": "超声波水洗翻新显卡",
+   "cat": "pc-hardware",
+   "nVariants": 42
+  },
+  {
+   "id": "pc-hardware-gpu-light",
+   "name": "亮机过渡显卡 (仅能点亮显示器)",
+   "cat": "pc-hardware",
+   "nVariants": 42
+  },
+  {
+   "id": "pc-hardware-hdd-chia",
+   "name": "Chia 奇亚挖矿机械硬盘 (通电万小时)",
+   "cat": "pc-hardware",
+   "nVariants": 42
+  },
+  {
+   "id": "pc-hardware-pc-e5-x99",
+   "name": "洋垃圾 X99 / E5 多开主板神教",
+   "cat": "pc-hardware",
+   "nVariants": 42
+  },
+  {
+   "id": "condition-slang-buy-smoke",
+   "name": "买包烟成色 (表面翻新/暗病暗伤机)",
+   "cat": "condition-slang",
+   "nVariants": 42
+  },
+  {
+   "id": "condition-slang-iraq-condition",
+   "name": "伊拉克成色 / 叙利亚成色 (战损级外观)",
+   "cat": "condition-slang",
+   "nVariants": 42
+  },
+  {
+   "id": "condition-slang-unbox-new",
+   "name": "仅拆封 (充新成色 / 摸摸党退货)",
+   "cat": "condition-slang",
+   "nVariants": 42
+  },
+  {
+   "id": "trading-terms-trade-yanhuobao",
+   "name": "验货宝 (闲鱼官方第三方质检服务)",
+   "cat": "trading-terms",
+   "nVariants": 42
+  },
+  {
+   "id": "academic-services-acad-ghostwrite",
+   "name": "毕业设计代做 / 论文代码辅导",
+   "cat": "academic-services",
+   "nVariants": 42
+  },
+  {
+   "id": "luxury-fashion-lux-chanel-cf",
+   "name": "香奈儿流浪包 / CF 二手鉴定防伪芯片",
+   "cat": "luxury-fashion",
+   "nVariants": 42
+  },
+  {
+   "id": "watches-jewelry-gold-recycle-market",
+   "name": "黄金首饰融金回收与大盘克价结算",
+   "cat": "watches-jewelry",
+   "nVariants": 42
+  },
+  {
+   "id": "luxury-fashion-zhuan_gui_yanhuo",
+   "name": "支持专柜验货 (利用专柜不验货盲区)",
+   "cat": "luxury-fashion",
+   "nVariants": 42
+  },
+  {
+   "id": "camera-lens-holy-trinity",
+   "name": "单反微单大三元顶级镜头",
+   "cat": "digital-hardware",
+   "nVariants": 22
+  },
+  {
+   "id": "pc-gpu-mining-shield",
+   "name": "高性能游戏显卡 (矿卡排雷与体质测试)",
+   "cat": "digital-hardware",
+   "nVariants": 19
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+  "valid": true,
+  "stats": {
+    "tasks": 1,
+    "errors": 0,
+    "warnings": 0,
+    "seconds": 0.093
+  },
+  "warnings": [],
+  "errors": [],
+  "tasks": [
+    {
+      "name": "demo-samples",
+      "type": "table",
+      "valid": true,
+      "place": "demo-samples.csv",
+      "labels": [
+        "segment",
+        "model",
+        "condition",
+        "list_price",
+        "wants",
+        "status",
+        "days_listed",
+        "region",
+        "delivery",
+        "reviews",
+        "multi_listing",
+        "link"
+      ],
+      "stats": {
+        "errors": 0,
+        "warnings": 0,
+        "seconds": 0.093,
+        "md5": "f089002b61ec70ba18f12ee8e7c82840",
+        "sha256": "bb176a76096ad3dcde531b83c5ffc6798c63a1eb92bdc0fb4a02c4af425bfb09",
+        "bytes": 1776,
+        "fields": 12,
+        "rows": 25
+      },
+      "warnings": [],
+      "errors": []
+    }
+  ]
+}
